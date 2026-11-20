@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<script>
+  (function() {
+    var GA_ID = 'G-C13RS3DQ39';
+    var isLocalDev = ['localhost', '127.0.0.1', ''].includes(location.hostname);
+    if (isLocalDev) return;
+    try { if (/[?&]no_ga=0/.test(location.search)) localStorage.removeItem('no_ga'); if (/[?&]no_ga=1/.test(location.search)) localStorage.setItem('no_ga', '1'); if (localStorage.getItem('no_ga') === '1') return; } catch (e) {}
+    var gaQ = new URLSearchParams(location.search); if (gaQ.get('obs') === '1' || gaQ.get('no_ga') === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    document.addEventListener('click', function(e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="booth.pm"]:not([href*="/search"])') : null;
+      if (!a) return;
+      gtag('event', 'booth_click', { link_url: a.href, link_id: a.id || '', link_text: (a.textContent || '').trim().slice(0, 40) });
+    });
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="フロー図(手順)・サイクル・ピラミッド・2&#215;2マトリクス・比較表・タイムラインの図解テンプレートに、箇条書きを貼るだけで図を作れる無料ツール。パワポ(PowerPoint)で図形と文字をそのまま直せる.pptxで保存でき、比較表はPowerPointの表として入ります。画像(PNG)保存も。登録不要・スマホでも使えます。">
+<link rel="canonical" href="https://uuhai0625.github.io/zukai-maker/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="図解メーカー|フロー図・比較表・ピラミッド・マトリクスの図解テンプレートをパワポ(PowerPoint)で編集できる形で無料作成">
+<meta property="og:description" content="フロー図(手順)・サイクル・ピラミッド・2&#215;2マトリクス・比較表・タイムラインの図解テンプレートに、箇条書きを貼るだけで図を作れる無料ツール。パワポ(PowerPoint)で図形と文字をそのまま直せる.pptxで保存でき、比較表はPowerPointの表として入ります。画像(PNG)保存も。登録不要・スマホでも使えます。">
+<meta property="og:url" content="https://uuhai0625.github.io/zukai-maker/">
+<meta property="og:image" content="https://uuhai0625.github.io/zukai-maker/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>図解メーカー|フロー図・比較表・ピラミッド・マトリクスの図解テンプレートをパワポ(PowerPoint)で編集できる形で無料作成</title>
+<style>
+  :root {
+    --bg: #eef5f3;
+    --panel: #ffffff;
+    --border: #cddcd8;
+    --field-border: #4a5568;
+    --text: #1c2a2a;
+    --muted: #4a5568;
+    --accent: #13695a;
+    --accent-dark: #0d4a40;
+    --ng: #b3261e;
+    --locked: #b9d3cc;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+  header { background: var(--accent-dark); color: #fff; padding: 22px 20px 16px; text-align: center; }
+  header h1 { margin: 0 0 6px; font-size: 1.35rem; text-wrap: balance; }
+  section.card h2, header p { text-wrap: balance; }
+  .nb { display: inline-block; }
+  header p { margin: 0; font-size: .9rem; }
+  header p.sub { margin-top: 6px; font-size: .8rem; opacity: .9; }
+  main { max-width: 1120px; margin: 0 auto; padding: 22px 16px 50px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-areas: "type pv" "cont pv" "look pv" "deck pv"; column-gap: 18px; align-items: start; }
+  .layout > * { min-width: 0; }
+  #type-card { grid-area: type; } #cont-card { grid-area: cont; } #look-card { grid-area: look; } #deckCard { grid-area: deck; }
+  #pv-card { grid-area: pv; position: sticky; top: 12px; }
+  section.card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; }
+  section.card h2 { margin: 0 0 6px; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  section.card h3 { font-size: .95rem; margin: 14px 0 4px; }
+  .fine { color: var(--muted); font-size: .86rem; margin: 8px 0 0; }
+  .note { font-size: .86rem; border-left: 4px solid var(--accent); background: #e6f2ef; padding: 8px 10px; margin: 0 0 12px; border-radius: 0 8px 8px 0; }
+  .badge { display: inline-block; font-size: .7rem; padding: 2px 8px; border-radius: 999px; background: #d6ebe5; color: #0d4a40; font-weight: bold; }
+  .hidden { display: none !important; }
+  label.field, div.field { display: block; margin-bottom: 12px; }
+  .lbl { font-size: .9rem; font-weight: bold; display: block; }
+  .hint { font-size: .875rem; color: var(--muted); font-weight: normal; display: block; margin-top: 2px; }
+  select, input[type=text], textarea { margin-top: 5px; min-height: 44px; border: 1px solid var(--field-border); border-radius: 8px; font-size: 1rem; font-family: inherit; background: #fff; color: var(--text); width: 100%; padding: 8px 10px; }
+  textarea { min-height: 110px; resize: vertical; line-height: 1.5; }
+  fieldset { border: 0; margin: 0 0 12px; padding: 0; min-width: 0; }
+  legend { font-size: .9rem; font-weight: bold; padding: 0; }
+  .types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+  .types label { display: flex; flex-direction: column; gap: 2px; min-height: 64px; padding: 8px 10px; border: 1px solid var(--field-border); border-radius: 10px; cursor: pointer; background: #fff; font-size: .92rem; }
+  .types label small { color: var(--muted); font-size: .76rem; line-height: 1.4; }
+  .types input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .types label:has(input:checked) { border: 2px solid var(--accent); background: #e3f2ee; font-weight: bold; }
+  .types label:has(input:focus-visible) { outline: 3px solid #c2410c; outline-offset: 2px; }
+  .modes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .modes label { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--field-border); border-radius: 8px; cursor: pointer; font-size: .9rem; background: #fff; }
+  .modes input { width: 18px; height: 18px; accent-color: var(--accent); }
+  .modes label:has(input:checked) { border: 2px solid var(--accent); background: #e3f2ee; font-weight: bold; }
+  .modes label:has(input:focus-visible) { outline: 3px solid #c2410c; outline-offset: 2px; }
+  .modes label:has(input:disabled) { opacity: .5; cursor: default; }
+  .sw { display: inline-block; width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgba(0,0,0,.25); }
+  .chk { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: .92rem; cursor: pointer; }
+  .chk input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+  .row2 { display: flex; gap: 12px; }
+  .row2 > * { flex: 1; min-width: 0; }
+  .btn-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .btn { min-height: 44px; min-width: 44px; padding: 9px 16px; border-radius: 8px; font-size: .9rem; cursor: pointer; border: 1px solid var(--field-border); background: #fff; color: var(--text); font-family: inherit; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: bold; }
+  .btn.small { padding: 6px 12px; font-size: .88rem; }
+  .btn.del { color: var(--ng); border-color: #c98a85; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #c2410c; outline-offset: 2px; }
+  .btn-row .btn { flex: 1; }
+  .status { font-size: .88rem; color: var(--muted); margin-top: 6px; min-height: 1.2em; }
+  .status.err { color: var(--ng); font-weight: bold; }
+  .status:empty { min-height: 0; margin: 0; }
+  .status .w { display: block; color: var(--ng); font-weight: bold; }
+  .items { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .item { border: 1px solid var(--border); border-radius: 10px; background: #f8fbfa; padding: 8px 10px; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 6px; align-items: end; }
+  .item .no { font-weight: bold; color: var(--muted); min-width: 2.2em; padding-bottom: 10px; text-align: right; font-size: .85rem; }
+  .item label { display: block; min-width: 0; }
+  .item .mini { display: block; font-size: .78rem; color: var(--muted); }
+  .item input { margin-top: 2px; min-height: 42px; padding: 6px 8px; }
+  .item .acts { display: flex; gap: 4px; }
+  .item .acts .btn { min-width: 40px; padding: 6px 8px; }
+  .item.over { border: 2px solid var(--ng); background: #fff5f4; }
+  .item .ovmsg { grid-column: 1 / -1; color: var(--ng); font-weight: bold; font-size: .84rem; }
+  .item .ovmsg:empty { display: none; }
+  input.soft { border-color: #b7791f; background: #fffaf0; }
+  #barCv { width: 112px; height: auto; background: #fff; border-radius: 4px; flex: none; }
+  .trow { border: 1px solid var(--border); border-radius: 10px; background: #f8fbfa; padding: 8px 10px; display: grid; grid-template-columns: repeat(var(--c), minmax(0, 1fr)) auto; gap: 6px; align-items: end; }
+  .trow.head { background: #e3f2ee; }
+  .trow label { display: block; min-width: 0; }
+  .trow .mini { display: block; font-size: .78rem; color: var(--muted); }
+  .trow input { margin-top: 2px; min-height: 42px; padding: 6px 8px; }
+  .trow .acts { display: flex; gap: 4px; }
+  .trow .acts .btn { min-width: 40px; padding: 6px 8px; }
+  details.box { border: 1px solid var(--border); border-radius: 10px; background: #f8fbfa; padding: 0 10px; margin: 10px 0; }
+  details.box > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: .92rem; font-weight: bold; }
+  .saved { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+  .saved .sv { border: 1px solid var(--border); border-radius: 8px; background: #fff; padding: 6px 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .saved .sv .tx { flex: 1 1 10em; min-width: 0; overflow-wrap: anywhere; font-size: .9rem; }
+  .saved .sv .tx small { display: block; color: var(--muted); }
+  .pv { border: 1px solid var(--border); border-radius: 8px; background: #d9e6e2; padding: 12px; }
+  .pv canvas { width: 100%; height: auto; display: block; box-shadow: 0 1px 4px rgba(0,0,0,.25); background: #fff; }
+  .guide { font-size: .9rem; }
+  .guide ul, .guide ol { padding-left: 1.3em; margin: 6px 0; }
+  .guide li { margin: 4px 0; }
+  .locked-panel { border: 1px dashed var(--locked); border-radius: 10px; padding: 16px; text-align: center; color: var(--muted); background: #f3f9f7; }
+  .locked-panel .lead { color: var(--text); font-weight: bold; }
+  .locked-panel .feat-list { text-align: left; max-width: 620px; margin: 10px auto; font-size: .88rem; padding-left: 1.2em; }
+  .buy-btn { display: inline-block; margin-top: 8px; background: var(--accent-dark); color: #fff; font-weight: bold; padding: 11px 22px; border-radius: 999px; text-decoration: none; font-size: .9rem; }
+  footer { max-width: 1120px; margin: 0 auto; padding: 0 16px 40px; font-size: .84rem; color: var(--muted); }
+  footer p { margin: 10px 0; }
+  footer a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; padding: 10px 0; }
+  .tm { font-size: .78rem; }
+  .jump { display: none; margin-top: 6px; font-size: .95rem; padding: 10px 0; min-height: 44px; }
+  #bar { display: none; }
+  @media (min-width: 861px) {
+    #pv-card { max-height: calc(100vh - 24px); overflow: auto; }
+  }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "type" "cont" "look" "pv" "deck"; }
+    #pv-card { position: static; }
+    .jump { display: inline-flex; align-items: center; }
+    body { padding-bottom: 88px; }
+    #bar.away { display: none; }
+    #bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--accent-dark); color: #fff; align-items: center; gap: 10px; padding: 8px 12px; font-size: .9rem; }
+    #bar span { flex: 1; font-size: .8rem; line-height: 1.4; }
+    #bar a { color: #fff; font-weight: bold; min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; border: 1px solid #fff; border-radius: 8px; text-decoration: none; }
+  }
+  @media (max-width: 600px) {
+    .row2 { flex-direction: column; gap: 0; }
+    section.card { padding: 16px 12px; }
+    .pv { padding: 4px; }
+    .types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    header p.long, header p.sub { display: none; }
+    header { padding: 16px 16px 12px; }
+    .item { grid-template-columns: minmax(0, 1fr); }
+    .item .no { text-align: left; padding-bottom: 0; }
+    .item .acts { justify-content: flex-end; }
+    .item .acts .btn { min-width: 48px; min-height: 44px; }
+    .trow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .trow > label:first-child { grid-column: 1 / -1; }
+    .trow .acts { grid-column: 1 / -1; justify-content: flex-end; }
+  }
+  @media print { #bar, .upsell-toast { display: none !important; } body { padding-bottom: 0 !important; } }
+</style>
+<!--ANSHIN_CSS_START--><style>:root{--anshin-w:1088px;--anshin-pad:16px}.anshin-strip,.anshin{box-sizing:border-box;width:min(var(--anshin-w),calc(100% - 2 * var(--anshin-pad)));margin-left:auto;margin-right:auto}.anshin-strip{list-style:none;margin-top:10px;margin-bottom:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:.8rem;line-height:1.5}.anshin-strip li{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border:1px solid rgba(20,120,90,.45);border-radius:999px;background:rgba(20,120,90,.07)}.anshin-strip li.anshin-more{border:0;background:none;padding:3px 2px}.anshin-strip a,.anshin a{color:inherit}.anshin{margin-top:18px;margin-bottom:18px;padding:14px 18px;border:1px solid rgba(20,120,90,.45);border-radius:10px;background:rgba(20,120,90,.05);font-size:.86rem;line-height:1.7}.anshin h2{font-size:1rem;margin:0 0 6px}.anshin p{margin:0 0 6px}.anshin ul{margin:0;padding-left:1.2em}.anshin li{margin:3px 0}.anshin details{margin-top:6px}.anshin summary{cursor:pointer;font-weight:bold}.anshin .anshin-meta{margin:8px 0 0;font-size:.8rem;opacity:.85}@media print{.anshin,.anshin-strip{display:none!important}}</style><!--ANSHIN_CSS_END-->
+<!--UPSELL_CSS_START--><style>.upsell-top{box-sizing:border-box;width:min(var(--anshin-w,880px),calc(100% - 2 * var(--anshin-pad,16px)));margin:12px auto 0;font-size:.85rem;line-height:1.6}.upsell-top a{color:inherit}.upsell-assure{list-style:none;margin:12px 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;font-size:.8rem;line-height:1.5}.upsell-assure li{padding:3px 10px;border:1px solid rgba(20,120,90,.45);border-radius:12px;background:rgba(20,120,90,.06)}.upsell-terms{margin:8px 0 0;font-size:.78rem;line-height:1.6;opacity:.85}.upsell-toast{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:9999;box-sizing:border-box;width:min(520px,calc(100% - 24px));padding:14px 56px 14px 16px;border-radius:12px;background:#fff;color:#222;border:1px solid #c9c2d6;box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:.88rem;line-height:1.6}.upsell-toast p{margin:0 0 6px;font-weight:bold}.upsell-toast ul{margin:0 0 10px;padding-left:1.2em}.upsell-toast li{margin:2px 0}.upsell-toast .upsell-note{display:block;margin-top:6px;font-size:.75rem;color:#555}.upsell-toast .upsell-go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#c9283e;color:#fff;font-weight:bold;text-decoration:none}.upsell-toast.upsell-calm .upsell-go{background:#3f4a63}.upsell-toast .upsell-go:focus-visible,.upsell-toast .upsell-x:focus-visible{outline:3px solid #2560c4;outline-offset:2px}.upsell-toast .upsell-x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#555;font-size:1.3rem;line-height:1;cursor:pointer}.upsell-inline{white-space:nowrap;color:inherit;text-decoration:underline;text-underline-offset:2px}@media print{.upsell-top,.upsell-assure,.upsell-terms,.upsell-toast,.upsell-inline{display:none!important}}</style><!--UPSELL_CSS_END-->
+<!--JSONLD_START--><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"図解メーカー(パワポで編集できる図形で保存)","url":"https://uuhai0625.github.io/zukai-maker/","description":"フロー図(手順)・サイクル・ピラミッド・2×2マトリクス・比較表・タイムラインの図解テンプレートに、箇条書きを貼るだけで図を作れる無料ツール。パワポ(PowerPoint)で図形と文字をそのまま直せる.pptxで保存でき、比較表はPowerPointの表として入ります。画像(PNG)保存も。登録不要・スマホでも使えます。","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"Person","name":"uuhai0625","url":"https://uuhai0625.github.io/"}}</script><!--JSONLD_END-->
+</head>
+<body>
+
+<header>
+  <h1>図解メーカー<span class="nb">(パワポで編集できる図形で保存)</span></h1>
+  <p class="value">箇条書きを貼るだけで、整った図形の図に。パワポがなくても作れます。</p>
+  <p class="long">型を選んで文字を入れると、フロー図・サイクル・ピラミッド・2×2マトリクス・比較表・タイムラインの図を作り、パワポ(PowerPoint)で図形と文字をそのまま直せる.pptxで保存できます。画像(PNG)でも保存できます。登録不要・スマホでも使えます。</p>
+  <p class="sub">AIが描く道具ではなく、決まった型に文字を入れる道具です。比較表はPowerPointの「表」として入ります。</p>
+</header>
+<!--ANSHIN_STRIP_START-->
+<ul class="anshin-strip" aria-label="データの扱い">
+  <li><span aria-hidden="true">✓</span> 入力内容はこの端末の中だけで処理</li>
+  <li><span aria-hidden="true">✓</span> 登録・ログイン不要</li>
+  <li><span aria-hidden="true">✓</span> 仕組みを公開中</li>
+  <li class="anshin-more"><a href="#anshin">データの扱いをくわしく</a></li>
+</ul>
+<!--ANSHIN_STRIP_END-->
+<!--UPSELL_TOP_START--><p class="upsell-top no-print" id="upsellTop">このページは無料のまま使えます。機能を増やしたい方は <a href="#pro-section">買い切り版(¥100・1回払い)<span aria-hidden="true"> ↓</span></a></p><!--UPSELL_TOP_END-->
+
+<main>
+<div class="layout">
+
+  <section class="card" id="type-card">
+    <h2>1. 図の種類</h2>
+    <p class="note">入れた内容はどこにも送信されません(このブラウザの中だけで処理します)。</p>
+    <fieldset>
+      <legend>どの図を作りますか</legend>
+      <div class="types" id="types">
+        <label><input type="radio" name="ztype" value="flow" checked><span>フロー</span><small>手順・流れ(3〜7)</small></label>
+        <label><input type="radio" name="ztype" value="cycle"><span>サイクル</span><small>くり返す流れ(3〜6)</small></label>
+        <label><input type="radio" name="ztype" value="pyramid"><span>ピラミッド</span><small>階層・段階(3〜6段)</small></label>
+        <label><input type="radio" name="ztype" value="matrix"><span>2×2マトリクス</span><small>4つの象限と軸</small></label>
+        <label><input type="radio" name="ztype" value="table"><span>比較表</span><small>項目の列+比べる列2〜4×2〜8行</small></label>
+        <label><input type="radio" name="ztype" value="timeline"><span>タイムライン</span><small>日付と出来事(3〜8)</small></label>
+      </div>
+    </fieldset>
+    <div class="btn-row" style="margin-top:0"><button type="button" class="btn small" id="sampleBtn">例を入れて試す</button></div>
+    <div class="status" id="typeSt" role="status"></div>
+  </section>
+
+  <section class="card" id="cont-card">
+    <h2>2. 図の中身</h2>
+    <label class="field"><span class="lbl">タイトル(なくても可)</span><input type="text" id="inTitle" maxlength="60" placeholder="例: 申し込みから納品までの流れ" autocomplete="off"><span class="hint">スライドの左上に入ります(60字まで)。</span></label>
+
+    <div id="optFlow">
+      <fieldset>
+        <legend>向き</legend>
+        <div class="modes">
+          <label><input type="radio" name="fdir" value="h" checked> 横に並べる</label>
+          <label><input type="radio" name="fdir" value="v"> 縦に並べる</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>箱の形</legend>
+        <div class="modes">
+          <label><input type="radio" name="fshape" value="round" checked> 角丸の箱+矢印</label>
+          <label><input type="radio" name="fshape" value="chevron"> シェブロン(矢羽根)</label>
+        </div>
+        <span class="hint" id="chevHint">シェブロンは「横に並べる」のときに使えます。</span>
+      </fieldset>
+    </div>
+
+    <div id="optMatrix" class="hidden">
+      <div class="row2">
+        <label class="field"><span class="lbl">縦軸の上</span><input type="text" id="axTop" maxlength="20" placeholder="例: 重要度 高" autocomplete="off"></label>
+        <label class="field"><span class="lbl">縦軸の下</span><input type="text" id="axBottom" maxlength="20" placeholder="例: 重要度 低" autocomplete="off"></label>
+      </div>
+      <div class="row2">
+        <label class="field"><span class="lbl">横軸の左</span><input type="text" id="axLeft" maxlength="20" placeholder="例: 緊急度 低" autocomplete="off"></label>
+        <label class="field"><span class="lbl">横軸の右</span><input type="text" id="axRight" maxlength="20" placeholder="例: 緊急度 高" autocomplete="off"></label>
+      </div>
+    </div>
+
+    <div id="optTable" class="hidden">
+      <label class="field"><span class="lbl">比べるものの数(項目の列のほかに)</span>
+        <select id="tCols"><option value="2">2列</option><option value="3" selected>3列</option><option value="4">4列</option></select>
+      </label>
+      <p class="fine" style="margin-top:0">「○」「△」「×」もそのまま入れられます。見出しの行は、選んだ色で塗ります。</p>
+    </div>
+
+    <h3 id="itemsHead">要素(見出しと説明)</h3>
+    <p class="fine" id="itemsHint" style="margin-top:0">説明はなくても作れます。1〜2行くらいが読みやすい長さです。</p>
+    <div class="items" id="items"></div>
+    <div class="btn-row"><button type="button" class="btn small" id="addBtn">1つ足す</button></div>
+    <div class="status" id="itemSt" role="status"></div>
+
+    <details class="box" id="bulkBox">
+      <summary>まとめて入力する(1行に1つ)</summary>
+      <p class="fine" style="margin-top:0" id="bulkHint">1行に1つずつ、「見出し|説明」のように「|」で区切って入れます(説明はなくても可)。Excelの2列をそのまま貼っても読めます。</p>
+      <label class="field"><span class="lbl">まとめて入力</span><textarea id="inBulk" maxlength="4000" spellcheck="false" placeholder="例:&#10;申し込み|フォームから送信&#10;打ち合わせ|内容と予算を確認&#10;納品|データでお渡し"></textarea></label>
+      <div class="btn-row" style="margin:0 0 10px"><button type="button" class="btn small primary" id="bulkBtn">この内容で入れ替える</button></div>
+    </details>
+
+    <details class="box" id="dataBox">
+      <summary>このブラウザに残す・全部消す</summary>
+      <label class="chk"><input type="checkbox" id="chkKeep" checked> このブラウザに自動で残す</label>
+      <span class="hint" id="keepHint">無料版でこのブラウザに残せるのは、いま作っている図の1つだけです(自動で残します)。ブラウザの閲覧データを消したときや、長いあいだ開かなかったとき(iPhoneのSafariでは7日ほど)に消えることがあります。決まったら、.pptxか画像で保存しておくと安心です。</span>
+      <div class="btn-row" style="margin:4px 0 8px"><button type="button" class="btn small" id="clearBtn">入力を全部消す</button></div>
+      <div class="status" id="dataSt" role="status"></div>
+    </details>
+    
+    <a class="jump" href="#pv-card">見本・保存へ ↓</a>
+  </section>
+
+  <section class="card" id="look-card">
+    <h2>3. 見た目</h2>
+    <fieldset>
+      <legend>色</legend>
+      <div class="modes" id="colors"></div>
+    </fieldset>
+    
+    <fieldset>
+      <legend>スライドの比率</legend>
+      <div class="modes">
+        <label><input type="radio" name="ratio" value="169" checked> 16:9(ワイド)</label>
+        <label><input type="radio" name="ratio" value="43"> 4:3</label>
+      </div>
+    </fieldset>
+    <label class="field"><span class="lbl">フォント</span>
+      <select id="inFont"><option value="meiryo">メイリオ</option><option value="yu">游ゴシック</option><option value="biz">BIZ UDPゴシック</option></select>
+      <span class="hint">.pptxにはフォントの名前を書くだけです。開くパソコンにそのフォントがないときは、別のフォントで表示されます。</span>
+    </label>
+    <p class="fine">文字の大きさは自動です。箱に入るように小さくします(いちばん小さくて10pt)。</p>
+  </section>
+
+  <section class="card" id="pv-card">
+    <h2>4. 見本・保存</h2>
+    <div class="btn-row" style="margin-top:4px">
+      <button type="button" class="btn primary" id="pptxBtn">パワポ用(.pptx)で保存</button>
+    </div>
+    <div class="btn-row" style="margin-top:6px">
+      <button type="button" class="btn" id="pngBtn">画像(PNG)で保存</button>
+      <button type="button" class="btn" id="bigBtn">見本を大きく見る</button>
+    </div>
+    <div class="status" id="outSt" role="status"></div>
+    <div class="status" id="fitSt" role="status"></div>
+    <div class="pv" id="pv"><canvas id="cv" width="1280" height="720" role="img" aria-label="図の見本"></canvas></div>
+    <p class="fine" id="pvNote">.pptxはPowerPointで開くと、箱・矢印・文字をそのまま動かしたり書きかえたりできます。比較表は「表」として入ります。</p>
+    <a class="jump" href="#cont-card">中身へ ↑</a>
+  </section>
+
+  
+
+</div>
+
+  <section class="card guide" id="guide">
+    <h2>使い方</h2>
+    <ol>
+      <li>「1. 図の種類」で、フロー・サイクル・ピラミッド・2×2マトリクス・比較表・タイムラインから選びます。</li>
+      <li>「2. 図の中身」に、タイトルと、要素ごとの見出し・説明を入れます。たくさんあるときは「まとめて入力する」に1行1つで貼れます。</li>
+      <li>「3. 見た目」で色・比率・フォントを選びます。</li>
+      <li>「パワポ用(.pptx)で保存」を押して、PowerPointで開きます。図形と文字は、そのまま動かしたり書きかえたりできます。</li>
+    </ol>
+    <h3>よくある質問</h3>
+    <ul>
+      <li><strong>PowerPointで開くと字の形がちがう</strong> .pptxにはフォントの名前(メイリオ・游ゴシック・BIZ UDPゴシック)を書いているだけで、フォントそのものは入れていません。開くパソコンにそのフォントがないときは、別のフォントで表示され、字の幅が変わって折り返しの位置がずれることがあります。そのときは、PowerPointで文字の大きさを少し下げます。</li>
+      <li id="faqCredit"></li>
+      <li><strong>分岐のあるフローチャートも作れる?</strong> 分岐(ひし形の判断)のあるフローチャートには対応していません。フローは、手順を一方向に並べる図です。</li>
+      <li><strong>Googleスライド・Keynoteでも開ける?</strong> このツールでは確かめていません。PowerPoint(Windows・Mac)で開くことを考えて作っています。</li>
+      <li><strong>文字が入りきらないと出たら?</strong> 文字の大きさは10ptまで小さくします。それでも入らないときは、見出しや説明を短くするか、要素の数を減らすと読みやすくなります。</li>
+      <li id="faqCount"></li>
+      <li><strong>入れた内容はどこかに送られる?</strong> どこにも送られません。図も.pptxファイルも、すべてこのブラウザの中で作ります。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="pro-section">
+    <h2>何枚もまとめて作るときに <span class="badge">買い切り版 ¥100(税込)</span></h2>
+    <div class="locked-panel">
+      <p class="lead">何枚かの図を1つの.pptxにまとめて保存でき、好きな色も使えます。</p>
+      <p>このページの機能は無料でそのまま使えます。買い切り版(ダウンロード購入)では、次の機能が増えます:</p>
+      <ul class="feat-list">
+        <li><strong>何枚かの図をまとめて1つの.pptxに</strong>(20枚まで・並べ替えできます。無料版は1枚ずつ)</li>
+        <li><strong>好きな色(カラーコード)</strong>(無料版は6色から選びます)</li>
+        <li><strong>作った図に名前をつけて、このブラウザに30件まで残せます</strong>(無料版は、いま作っている図の1つだけを自動で残します)</li>
+        <li><strong>「図解メーカーで作成」の文字が入りません</strong>(無料版はスライドの右下に小さく入ります。PowerPointで消すこともできます)</li>
+        <li><strong>パソコンで使うHTMLファイルです</strong>(スマホではファイルを開けない機種があります)。ダウンロードしたファイルなので、ネットにつながっていなくても開けます</li>
+      </ul>
+<!--UPSELL_ASSURE_START--><ul class="upsell-assure" aria-label="買い切り版について"><li>¥100(税込)の1回払い・月額なし</li><li>パソコン向けのHTMLファイル(スマホでは開けない機種あり)</li><li>ネットにつながっていなくても動く</li><li>BOOTHで購入(クレジットカード・楽天ペイは手数料なし、コンビニ・銀行払いは別途手数料)</li></ul><!--UPSELL_ASSURE_END-->
+      <a class="buy-btn" href="https://uuhai0625.booth.pm/items/9186453" id="buyLink" target="_blank" rel="noopener">パソコン用の買い切り版を見る(BOOTH・新しいタブ)</a><!--UPSELL_TERMS_START--><p class="upsell-terms">販売者の情報・返品などの販売条件は、BOOTHの商品ページでご確認ください。BOOTHでの購入にはpixivのアカウントが必要です。</p><!--UPSELL_TERMS_END-->
+    </div>
+  </section>
+
+</main>
+
+<!--ANSHIN_START-->
+<section class="anshin" id="anshin" aria-labelledby="anshin-title">
+  <h2 id="anshin-title">データの扱いについて</h2>
+  <p>このページには、入力した内容を受け取る仕組みがありません。入力した文字や数字は、あなたのスマホやパソコンの中だけで処理されます。</p>
+  <ul>
+    <li>会員登録・ログイン・メールアドレスの入力はありません。</li>
+    <li>自分で確かめたい方へ: ページを開いたあと機内モードにしても、そのまま使えます。</li>
+  </ul>
+  <details>
+    <summary>もっとくわしく(保存・アクセス解析・公開について)</summary>
+    <ul>
+      <li>保存されるデータは、この端末のこのブラウザの中にだけ残ります(localStorage・sessionStorage)。共用のパソコンでは使い終わったら消してください。</li>
+      <li>アクセス解析(Google Analytics)のため、見たページのURL・参照元・端末やブラウザの種類・おおよその地域(IPアドレスから推定)・Cookieの識別子・BOOTHへのリンクのクリック・どのボタンを押したか(回数や選んだ設定を含む)がGoogleに送られます。目的は利用状況の把握です。入力した文字や画像は送りません。(<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleによるデータの使用</a>/<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">計測を止めるアドオン</a>。止めてもツールはそのまま使えます)</li>
+      <li>PowerPointで開いたときの字の形は、そのパソコンに入っているフォントで変わります。</li>
+      <li>処理の中身はすべて公開しています(詳しい方向け: <a href="https://github.com/uuhai0625/zukai-maker" target="_blank" rel="noopener">GitHub</a>)。</li>
+    </ul>
+  </details>
+  <p class="anshin-meta">作っている人: ウーハイ(個人開発)/不具合・ご質問は<a href="https://x.com/uuhai0625" target="_blank" rel="noopener">X(@uuhai0625)</a>へ/<a href="https://uuhai0625.github.io/" target="_blank" rel="noopener">ほかのツール</a>/この説明の更新日: 2026-11-20</p>
+</section>
+<!--ANSHIN_END-->
+
+<footer>
+  <p id="privacyNote">入力した内容はどこにも送信されません(すべてこのブラウザの中で処理し、「このブラウザに自動で残す」にチェックがあるときだけ、このブラウザに残します)。</p>
+  <p><a href="https://uuhai0625.booth.pm/" target="_blank" rel="noopener">ほかのツールも見る(BOOTHショップ)</a></p>
+  <p>不具合・ご要望は X <a href="https://x.com/uuhai0625" target="_blank" rel="noopener">@uuhai0625</a> まで。</p>
+  <p class="related-tools no-print">関連するツール: <a href="https://uuhai0625.github.io/mitsumorisho-maker/" target="_blank" rel="noopener">見積書メーカー</a> ・ <a href="https://uuhai0625.github.io/soukanzu-maker/" target="_blank" rel="noopener">相関図メーカー</a> ・ <a href="https://uuhai0625.github.io/nenpyo-maker/" target="_blank" rel="noopener">年表メーカー</a> ・ <a href="https://uuhai0625.github.io/#free-tools">ツール一覧</a></p>
+  <p class="tm">Microsoft、PowerPointは、米国Microsoft Corporationの米国およびその他の国における登録商標または商標です。このツールはMicrosoftとは関係のない非公式のツールです。</p>
+</footer>
+
+<div id="bar" aria-hidden="true"><canvas id="barCv" width="112" height="63"></canvas><span>入れた文字が、すぐ図に入ります</span><a href="#pv-card" tabindex="-1">見本・保存へ</a></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var EDITION = "free"; // "full" で買い切り完全版
+
+  function track(name, params) {
+    if (!window.dataLayer) return;
+    (function () { window.dataLayer.push(arguments); })("event", name, params || {});
+  }
+  var $ = function (id) { return document.getElementById(id); };
+  function setSt(id, msg, err) { var e = $(id); if (!e) return; e.textContent = msg; e.classList.toggle("err", !!err); }
+  function setSt2(id, ok, warn) { var e = $(id); e.textContent = ""; e.classList.remove("err"); if (ok) e.appendChild(document.createTextNode(ok)); if (warn) { var s = document.createElement("span"); s.className = "w"; s.textContent = warn; e.appendChild(s); } }
+  function has(o, k) { return typeof k === "string" && Object.prototype.hasOwnProperty.call(o, k); }
+  function cell(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+  var CREDIT = true, FULL = false;
+  
+  var STORE = EDITION === "full" ? "uuhai-zukai-v1-full" : "uuhai-zukai-v1";
+
+  // ===== 文字 =====
+  function okCh(ch) { var c = ch.codePointAt(0); return c >= 32 && c !== 0x7f && !(c >= 0x80 && c <= 0x9f) && c !== 0x200B && c !== 0x200C && c !== 0xFEFF && !(c >= 0x202A && c <= 0x202E) && !(c >= 0x2066 && c <= 0x2069) && !(c >= 0xD800 && c <= 0xDFFF) && c !== 0xFFFE && c !== 0xFFFF; }
+  function clean(s, n) {
+    var t = Array.from(String(s == null ? "" : s)).filter(okCh).join("").replace(/\s+/g, " ").trim();
+    return Array.from(t).slice(0, n).join("");
+  }
+  // pptxのXMLに入れる文字(XMLで使えない文字を除いてエスケープ)
+  function xesc(s) {
+    return Array.from(String(s == null ? "" : s)).filter(function (ch) { var c = ch.codePointAt(0); return c === 9 || c === 10 || c === 13 || (c >= 32 && c <= 0xD7FF) || (c >= 0xE000 && c <= 0xFFFD) || c >= 0x10000; }).join("")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+  }
+
+  // ===== 型・色・フォント =====
+  var TYPES = {
+    flow: { n: "フロー", min: 3, max: 7 },
+    cycle: { n: "サイクル", min: 3, max: 6 },
+    pyramid: { n: "ピラミッド", min: 3, max: 6 },
+    matrix: { n: "2×2マトリクス", min: 4, max: 4 },
+    table: { n: "比較表", min: 2, max: 8 },
+    timeline: { n: "タイムライン", min: 3, max: 8 }
+  };
+  var MAXITEMS = 8, LH = 40, LD = 80, LC = 30;
+  var COLORS = {
+    navy: { n: "紺", m: "1F3A68" },
+    green: { n: "緑", m: "1D6A45" },
+    orange: { n: "オレンジ", m: "B04A0C" },
+    gray: { n: "灰", m: "4B5563" },
+    red: { n: "赤", m: "A61E2B" },
+    purple: { n: "紫", m: "5A3591" }
+  };
+  var FONTS = {
+    meiryo: { pp: "メイリオ", css: 'Meiryo, "メイリオ", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif' },
+    yu: { pp: "游ゴシック", css: '"Yu Gothic", YuGothic, "游ゴシック", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif' },
+    biz: { pp: "BIZ UDPゴシック", css: '"BIZ UDPGothic", "BIZ UDPゴシック", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif' }
+  };
+  function hexRgb(h) { return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
+  function rgbHex(a) { return a.map(function (v) { return ("0" + Math.max(0, Math.min(255, Math.round(v))).toString(16)).slice(-2); }).join("").toUpperCase(); }
+  function mix(a, b, t) { var x = hexRgb(a), y = hexRgb(b); return rgbHex(x.map(function (v, i) { return v + (y[i] - v) * t; })); }
+  function lum(h) { return hexRgb(h).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }).reduce(function (s, v, i) { return s + v * [0.2126, 0.7152, 0.0722][i]; }, 0); }
+  function contrast(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  var customHex = "2A7F62";
+  function pal(d) {
+    var m = d.color === "custom" && FULL ? customHex : (has(COLORS, d.color) ? COLORS[d.color] : COLORS.navy).m;
+    if (d.color === "custom" && FULL && /^[0-9A-F]{6}$/.test(d.custom || "")) m = d.custom;
+    var on = contrast(m, "FFFFFF") >= 4.5 ? "FFFFFF" : "1A1A1A";
+    return { m: m, on: on, dark: mix(m, "000000", 0.25), tint: mix(m, "FFFFFF", 0.86), arrow: mix(m, "FFFFFF", 0.35), line: mix(m, "FFFFFF", 0.35), ink: "1F2933", sub: "3F4A57", grid: "BFC7CF" };
+  }
+
+  // ===== 文字の幅を測る(canvas) =====
+  var mctx = document.createElement("canvas").getContext("2d"), wcache = {};
+  function chW(ch, fk, b) {
+    var key = fk + (b ? "b" : "r"), m = wcache[key] || (wcache[key] = {});
+    if (has(m, ch)) return m[ch];
+    mctx.font = (b ? "bold " : "") + "100px " + FONTS[fk].css;
+    var w = mctx.measureText(ch).width / 100, cp = ch.codePointAt(0);
+    if (cp >= 0x2E80 && w < 0.98) w = 1; // 全角は1文字ぶん
+    return (m[ch] = w);
+  }
+  var NOHEAD = "、。,.)）」』】〕〉》・ー〜!?！？:：;；%％";
+  // 幅(em単位)で折り返した行の配列
+  function wrap(text, maxEm, fk, b) {
+    var chars = Array.from(text), lines = [], cur = [], w = 0;
+    for (var i = 0; i < chars.length; i++) {
+      var c = chars[i], cw = chW(c, fk, b);
+      if (cur.length && w + cw > maxEm) {
+        var cut = cur.length;
+        if (/[A-Za-z0-9]/.test(c)) { var k = cur.length; while (k > 0 && /[A-Za-z0-9]/.test(cur[k - 1])) k--; if (k > 0) cut = k; }
+        else if (NOHEAD.indexOf(c) >= 0 && cur.length > 1) cut = cur.length - 1;
+        var rest = cur.slice(cut);
+        lines.push(cur.slice(0, cut).join("").replace(/ +$/, ""));
+        cur = rest; w = rest.reduce(function (s, x) { return s + chW(x, fk, b); }, 0);
+        if (c === " " && !cur.length) continue;
+      }
+      cur.push(c); w += cw;
+    }
+    if (cur.length) lines.push(cur.join(""));
+    return lines.length ? lines : [""];
+  }
+  // 行の高さ(文字の大きさに対する倍率)。PowerPointには同じ値を「固定値」の行間で書く
+  var LSF = { meiryo: 1.45, yu: 1.45, biz: 1.3 }, LS = 1.45, PB = 0.35, EMU = 12700, MINPT = 10;
+  function lastLen(p) { return Array.from(p.lines[p.lines.length - 1]).length; }
+  // 最後の行が短すぎる(見出しは2文字以下、説明は3文字以下)
+  function orphan(r) { return r.paras.some(function (p) { return p.lines.length > 1 && lastLen(p) <= (p.b ? 2 : 3); }); }
+  function textH(ps) { return ps.reduce(function (h, p, i) { return h + p.lines.length * p.sz * LS + (i ? p.sz * PB : 0); }, 0); }
+  // paras: [{t, r(見出しに対する大きさ), b}] を 幅wPt×高さhPt に入れる。base = 見出しの大きさ
+  function fit(paras, wPt, hPt, maxSz, fk) {
+    var r = fit1(paras, wPt, hPt, maxSz, fk), s;
+    if (!r.fit || !r.paras.length) return r;
+    var h0 = r.paras[0];
+    // 見出しが2行で、最後の行が3文字以下なら、14ptまで小さくして1行に収める
+    if (h0.b && h0.lines.length === 2 && lastLen(h0) <= 3) {
+      for (s = r.base - 0.5; s >= 14; s -= 0.5) { var r1 = fit1(paras, wPt, hPt, s, fk); if (r1.fit && r1.paras[0].lines.length === 1) return r1; }
+    }
+    // 最後の行が1〜2文字だけになるときは、少し小さくして収まる大きさを探す
+    if (orphan(r)) {
+      for (s = r.base - 0.5; s >= Math.max(MINPT, r.base * 0.8); s -= 0.5) { var r2 = fit1(paras, wPt, hPt, s, fk); if (r2.fit && !orphan(r2)) return r2; }
+    }
+    return r;
+  }
+  function fit1(paras, wPt, hPt, maxSz, fk) {
+    var list = paras.filter(function (p) { return p.t; });
+    var aw = wPt * 0.93, ah = hPt * 0.96, sz = maxSz, res = null;
+    while (true) {
+      var out = [];
+      list.forEach(function (p) {
+        var s = Math.max(MINPT, Math.round(sz * (p.r || 1) * 2) / 2);
+        out.push({ t: p.t, b: p.b, c: p.c, sz: s, lines: wrap(p.t, Math.max(0.5, aw / s), fk, p.b) });
+      });
+      res = { paras: out, fit: textH(out) <= ah || !list.length, base: sz };
+      if (res.fit || sz <= MINPT) break;
+      sz = sz > 14 ? sz - 1 : sz - 0.5;
+    }
+    return res;
+  }
+
+  // ===== 図形の文字が入る範囲(PowerPointの図形の定義に合わせる) =====
+  function textRect(g, w, h, av) {
+    var ss = Math.min(w, h), a;
+    if (g === "roundRect") { a = Math.min(50000, av && av.adj != null ? av.adj : 16667); var il = ss * a / 100000 * 0.29289; return [il, il, w - il, h - il]; }
+    if (g === "ellipse") { var dx = w / 2 * Math.SQRT1_2, dy = h / 2 * Math.SQRT1_2; return [w / 2 - dx, h / 2 - dy, w / 2 + dx, h / 2 + dy]; }
+    if (g === "chevron") { a = Math.min(100000 * w / ss, av && av.adj != null ? av.adj : 50000); var x1 = ss * a / 100000, x2 = w - x1; return x2 > x1 ? [x1, 0, x2, h] : [0, 0, w, h]; }
+    if (g === "homePlate") { a = Math.min(100000 * w / ss, av && av.adj != null ? av.adj : 50000); var p = w - ss * a / 100000; return [0, 0, (p + w) / 2, h]; }
+    if (g === "trapezoid") { var mx = 50000 * w / ss; a = Math.min(mx, av && av.adj != null ? av.adj : 25000); var tl = (w / 3) * a / mx, tt = (h / 3) * a / mx; return [tl, tt, w - tl, h]; }
+    return [0, 0, w, h];
+  }
+  var INS = [72000, 36000, 72000, 36000];
+
+  // ===== 図の組み立て(座標はEMU) =====
+  function build(d, ratio) {
+    var W = ratio === "43" ? 9144000 : 12192000, H = 6858000, P = pal(d), fk = has(FONTS, d.font) ? d.font : "meiryo";
+    LS = LSF[fk];
+    var shapes = [];
+    // 文字入りの図形(it: 要素の番号(0から)。はみ出したときの表示に使う)
+    function sp(o) {
+      var ins = o.ins || INS, r = textRect(o.g, o.w, o.h, o.av);
+      o.wPt = (r[2] - r[0] - ins[0] - ins[2]) / EMU; o.hPt = (r[3] - r[1] - ins[1] - ins[3]) / EMU; o.src = o.paras || [];
+      var f = fit(o.src, o.wPt, o.hPt, o.max || 20, fk);
+      o.k = "sp"; o.ins = ins; o.tr = r; o.paras = f.paras; o.fit = f.fit; o.base = f.base; o.al = o.al || "ctr"; o.anchor = o.anchor || "ctr";
+      shapes.push(o); return o;
+    }
+    function cx(o) { o.k = "cx"; shapes.push(o); return o; }
+    function refit(o, mx) { var f = fit(o.src, o.wPt, o.hPt, mx, fk); o.paras = f.paras; o.fit = f.fit; o.base = f.base; }
+    // 同じ役割の図形(見出しどうし・説明どうし)は、いちばん小さいものにそろえる
+    function unify(g, cap) {
+      var list = shapes.filter(function (s) { return s.grp === g && s.paras && s.paras.length; });
+      if (!list.length) return 0;
+      var m = Math.min.apply(null, list.map(function (s) { return s.base; }));
+      if (cap) m = Math.min(m, cap);
+      list.forEach(function (s) { if (s.base > m) refit(s, m); });
+      return m;
+    }
+    // 説明の箱は、文字の高さまで縮める(下へ伸ばさない)
+    function shrink(o) {
+      if (!o.shrink || !o.paras || !o.paras.length || !o.fit) return;
+      var need = Math.ceil(textH(o.paras) * EMU / 0.96) + o.ins[1] + o.ins[3] + 12700;
+      if (need >= o.h) return;
+      if (o.shrink === "b") o.y += o.h - need;
+      o.h = need; o.tr = textRect(o.g, o.w, o.h, o.av);
+    }
+    var M = Math.round(W * 0.045), top = Math.round(H * 0.06), x0 = M, x1 = W - M, y0, y1 = Math.round(H * 0.92);
+    if (d.title) {
+      sp({ nm: "タイトル", lab: "タイトル", g: "rect", tb: true, x: x0, y: top, w: x1 - x0, h: Math.round(H * 0.11), paras: [{ t: d.title, b: true, c: P.ink }], max: 28, al: "l", anchor: "b", ins: [0, 0, 0, 0] });
+      shapes.push({ k: "sp", nm: "タイトルの線", g: "rect", x: x0, y: top + Math.round(H * 0.125), w: Math.round(W * 0.07), h: Math.round(H * 0.009), fill: P.m, paras: [], fit: true });
+      y0 = top + Math.round(H * 0.17);
+    } else y0 = top + Math.round(H * 0.02);
+    var start = shapes.length, cw = x1 - x0, ch = y1 - y0, T = d.type, lim = TYPES[T], GAP = Math.round(W * 0.03);
+    // 空の要素は図に入れない(番号は入力欄の番号のまま)
+    var items = (d.items || []).slice(0, lim.max).map(function (it, i) { return { h: it.h, d: it.d, i: i }; }).filter(function (it) { return it.h || it.d; });
+    var hasD = items.some(function (it) { return it.d; });
+    function hp(it, c) { return [{ t: it.h, b: true, c: c, r: 1 }, { t: it.d, b: false, c: c, r: 0.85 }]; }
+
+    if (T === "flow" && d.dir === "v") {
+      var n = items.length, gap = Math.round(H * 0.04), rh = Math.round(Math.min((ch - gap * (n - 1)) / Math.max(1, n), H * 0.14));
+      var bw = hasD ? Math.round(cw * 0.3) : Math.round(cw * 0.5), bx = hasD ? x0 : x0 + Math.round((cw - bw) / 2);
+      items.forEach(function (it, i) {
+        var y = y0 + i * (rh + gap);
+        sp({ nm: "ステップ" + (i + 1), it: it.i, grp: "fh", g: "roundRect", av: { adj: 12000 }, x: bx, y: y, w: bw, h: rh, fill: P.m, paras: [{ t: it.h, b: true, c: P.on }], max: 22 });
+        if (it.d) sp({ nm: "説明" + (i + 1), it: it.i, grp: "fd", g: "rect", tb: true, x: bx + bw + GAP, y: y, w: x1 - bx - bw - GAP, h: rh, paras: [{ t: it.d, c: P.ink }], max: 18, al: "l" });
+        if (i < n - 1) { var aw = Math.round(Math.min(bw * 0.25, gap * 1.6)); shapes.push({ k: "sp", nm: "矢印" + (i + 1), g: "downArrow", av: { adj1: 50000, adj2: 50000 }, x: bx + Math.round((bw - aw) / 2), y: y + rh + Math.round(gap * 0.12), w: aw, h: Math.round(gap * 0.76), fill: P.arrow, paras: [], fit: true }); }
+      });
+    } else if (T === "flow") {
+      var n2 = items.length, chev = d.shape === "chevron";
+      var bh = Math.round(Math.min(ch * (hasD ? 0.3 : 0.4), H * 0.24)), by = y0, dgap = Math.round(H * 0.03);
+      var dh = y1 - by - bh - dgap;
+      if (chev) {
+        var pd = Math.round(bh * 0.32), g2 = Math.round(W * 0.006), bw2 = Math.round((cw + (n2 - 1) * (pd - g2)) / Math.max(1, n2));
+        items.forEach(function (it, i) {
+          var x = x0 + i * (bw2 - pd + g2), ss = Math.min(bw2, bh), adj = Math.round(pd / ss * 100000);
+          sp({ nm: "ステップ" + (i + 1), it: it.i, grp: "fh", g: i === 0 ? "homePlate" : "chevron", av: { adj: adj }, x: x, y: by, w: bw2, h: bh, fill: P.m, paras: [{ t: it.h, b: true, c: P.on }], max: 22, ins: [36000, 36000, 36000, 36000] });
+          if (it.d) sp({ nm: "説明" + (i + 1), it: it.i, grp: "fd", shrink: "t", g: "rect", tb: true, x: x + (i === 0 ? 0 : pd), y: by + bh + dgap, w: bw2 - pd, h: dh, paras: [{ t: it.d, c: P.ink }], max: 18, anchor: "t", ins: [18000, 18000, 18000, 18000] });
+        });
+      } else {
+        var bw3 = Math.round((cw - GAP * (n2 - 1)) / Math.max(1, n2));
+        items.forEach(function (it, i) {
+          var x = x0 + i * (bw3 + GAP);
+          sp({ nm: "ステップ" + (i + 1), it: it.i, grp: "fh", g: "roundRect", av: { adj: 12000 }, x: x, y: by, w: bw3, h: bh, fill: P.m, paras: [{ t: it.h, b: true, c: P.on }], max: 22 });
+          if (it.d) sp({ nm: "説明" + (i + 1), it: it.i, grp: "fd", shrink: "t", g: "rect", tb: true, x: x, y: by + bh + dgap, w: bw3, h: dh, paras: [{ t: it.d, c: P.ink }], max: 18, anchor: "t", ins: [18000, 18000, 18000, 18000] });
+          if (i < n2 - 1) { var ah = Math.round(Math.max(bh * 0.22, Math.min(bh * 0.3, GAP * 1.2))); shapes.push({ k: "sp", nm: "矢印" + (i + 1), g: "rightArrow", av: { adj1: 50000, adj2: 50000 }, x: x + bw3 + Math.round(GAP * 0.14), y: by + Math.round((bh - ah) / 2), w: Math.round(GAP * 0.72), h: ah, fill: P.arrow, paras: [], fit: true }); }
+        });
+      }
+    } else if (T === "cycle") {
+      var n3 = items.length, ccx = x0 + cw / 2, ccy = y0 + ch / 2, rr3 = hasD;
+      var nh = ch * (n3 <= 4 ? 0.36 : 0.3), nw = nh * 1.9, pos = [];
+      for (var tries = 0; tries < 40; tries++) {
+        var Ry = (ch - nh) / 2, Rx = (cw - nw) / 2;
+        pos = []; for (var k = 0; k < n3; k++) { var an = -Math.PI / 2 + 2 * Math.PI * k / n3; pos.push([ccx + Rx * Math.cos(an), ccy + Ry * Math.sin(an)]); }
+        var ok = true;
+        for (var k2 = 0; k2 < n3 && n3 > 1; k2++) { var p1 = pos[k2], p2 = pos[(k2 + 1) % n3]; if (Math.abs(p1[0] - p2[0]) < nw * 1.12 && Math.abs(p1[1] - p2[1]) < nh * 1.12) ok = false; if (n3 > 4) { var p3 = pos[(k2 + 2) % n3]; if (Math.abs(p1[0] - p3[0]) < nw * 1.05 && Math.abs(p1[1] - p3[1]) < nh * 1.05) ok = false; } }
+        if (ok) break; nh *= 0.95; nw *= 0.95;
+      }
+      items.forEach(function (it, i) {
+        sp({ nm: "要素" + (i + 1), it: it.i, grp: "n", g: rr3 ? "roundRect" : "ellipse", av: rr3 ? { adj: 30000 } : null, x: Math.round(pos[i][0] - nw / 2), y: Math.round(pos[i][1] - nh / 2), w: Math.round(nw), h: Math.round(nh), fill: P.m, paras: hp(it, P.on), max: 20, ins: [36000, 18000, 36000, 18000] });
+      });
+      if (n3 > 1) items.forEach(function (it, i) {
+        if (n3 === 2 && i === 1) return;
+        var a = pos[i], b = pos[(i + 1) % n3], vx = b[0] - a[0], vy = b[1] - a[1], L = Math.sqrt(vx * vx + vy * vy), ux = vx / L, uy = vy / L;
+        var rr = rr3 ? Math.min(nw / 2 / Math.max(1e-6, Math.abs(ux)), nh / 2 / Math.max(1e-6, Math.abs(uy))) : 1 / Math.sqrt(Math.pow(ux / (nw / 2), 2) + Math.pow(uy / (nh / 2), 2)), pad = W * 0.008;
+        if (L - 2 * (rr + pad) < W * 0.02) return;
+        cx({ nm: "矢印" + (i + 1), x1: a[0] + ux * (rr + pad), y1: a[1] + uy * (rr + pad), x2: b[0] - ux * (rr + pad), y2: b[1] - uy * (rr + pad), c: P.line, w: 34925, tail: true });
+      });
+    } else if (T === "pyramid") {
+      var n4 = items.length, gp4 = Math.round(H * 0.012), BW = hasD ? cw * 0.5 : Math.min(cw * 0.72, ch * 1.6), pcx = hasD ? x0 + BW / 2 : x0 + cw / 2;
+      var topW = BW * 0.28, lh = (ch - gp4 * (n4 - 1)) / Math.max(1, n4);
+      var widthAt = function (y) { return topW + (BW - topW) * (y - y0) / ch; };
+      items.forEach(function (it, i) {
+        var yt = y0 + i * (lh + gp4), yb = yt + lh, wt = widthAt(yt), wb = widthAt(yb), w = Math.round(wb), hh = Math.round(lh), ss = Math.min(w, hh);
+        var inset = (wb - wt) / 2, adj = Math.round(Math.min(inset / ss * 100000, 50000 * w / ss));
+        sp({ nm: "段" + (i + 1), it: it.i, grp: "ph", g: "trapezoid", av: { adj: adj }, x: Math.round(pcx - wb / 2), y: Math.round(yt), w: w, h: hh, fill: P.m, paras: [{ t: it.h, b: true, c: P.on }], max: 22, ins: [18000, 18000, 18000, 18000] });
+        if (it.d) { var dx2 = Math.round(pcx + BW / 2 + GAP); sp({ nm: "説明" + (i + 1), it: it.i, grp: "pd", g: "rect", tb: true, x: dx2, y: Math.round(yt), w: x1 - dx2, h: hh, paras: [{ t: it.d, c: P.ink }], max: 18, al: "l" }); }
+      });
+    } else if (T === "matrix") {
+      var ax = d.ax || ["", "", "", ""], hasV = !!(ax[0] || ax[1]), hasH = !!(ax[2] || ax[3]);
+      var lh5 = hasV ? Math.round(H * 0.07) : Math.round(H * 0.02), lw5 = hasH ? Math.round(W * 0.12) : Math.round(W * 0.02);
+      var gx0 = x0 + lw5, gx1 = x1 - lw5, gy0 = y0 + lh5, gy1 = y1 - lh5, g5 = Math.round(W * 0.022);
+      var qw = Math.round((gx1 - gx0 - g5) / 2), qh = Math.round((gy1 - gy0 - g5) / 2), mxc = gx0 + qw + g5 / 2, myc = gy0 + qh + g5 / 2;
+      var POS = [["左上", gx0, gy0], ["右上", gx0 + qw + g5, gy0], ["左下", gx0, gy0 + qh + g5], ["右下", gx0 + qw + g5, gy0 + qh + g5]];
+      POS.forEach(function (q, i) {
+        var it = (d.items || [])[i] || { h: "", d: "" };
+        sp({ nm: "象限" + q[0], it: i, grp: "q", g: "roundRect", av: { adj: 8000 }, x: q[1], y: q[2], w: qw, h: qh, fill: P.m, paras: hp(it, P.on), max: 22 });
+      });
+      cx({ nm: "縦軸", x1: mxc, y1: gy1 + lh5 * 0.1, x2: mxc, y2: gy0 - lh5 * 0.1, c: P.sub, w: 28575, tail: true, head: true });
+      cx({ nm: "横軸", x1: gx0 - lw5 * 0.1, y1: myc, x2: gx1 + lw5 * 0.1, y2: myc, c: P.sub, w: 28575, tail: true, head: true });
+      var lab = function (nm, t, x, y, w, h, al) { if (t) sp({ nm: nm, lab: "軸のラベル", grp: "ax", g: "rect", tb: true, x: x, y: y, w: w, h: h, paras: [{ t: t, b: true, c: P.sub }], max: 16, al: al, ins: [18000, 0, 18000, 0] }); };
+      lab("縦軸の上", ax[0], gx0, y0, gx1 - gx0, lh5, "ctr");
+      lab("縦軸の下", ax[1], gx0, gy1, gx1 - gx0, lh5, "ctr");
+      lab("横軸の左", ax[2], x0, gy0, lw5 - Math.round(W * 0.012), gy1 - gy0, "r");
+      lab("横軸の右", ax[3], gx1 + Math.round(W * 0.012), gy0, lw5 - Math.round(W * 0.012), gy1 - gy0, "l");
+    } else if (T === "table") {
+      var tb = d.tbl, k6 = Math.max(2, Math.min(4, tb.cols || 2));
+      // 全部空の行は入れない
+      var rows = (tb.rows || []).slice(0, 8).filter(function (r) { return r.slice(0, k6 + 1).some(Boolean); });
+      var nr = rows.length + 1, labW = Math.round(cw * (k6 <= 2 ? 0.3 : 0.22)), colW = Math.floor((cw - labW) / k6);
+      var cols = [labW]; for (var c6 = 0; c6 < k6; c6++) cols.push(c6 === k6 - 1 ? cw - labW - colW * (k6 - 1) : colW);
+      var rh6 = Math.round(Math.min(ch / nr, H * 0.13)), rhs = []; for (var r6 = 0; r6 < nr; r6++) rhs.push(rh6);
+      var grid = [[tb.head[0] || ""].concat((tb.head || []).slice(1, k6 + 1))];
+      while (grid[0].length < k6 + 1) grid[0].push("");
+      rows.forEach(function (r) { var a = r.slice(0, k6 + 1); while (a.length < k6 + 1) a.push(""); grid.push(a); });
+      var MAR = [72000, 72000, 36000, 36000];
+      var fitCells = function (cells, maxSz, bold) {
+        var sz = maxSz, all = true;
+        cells.forEach(function (c) { if (!c.t) return; var f = fit([{ t: c.t, b: bold || c.b }], (cols[c.ci] - MAR[0] - MAR[1]) / EMU, (rh6 - MAR[2] - MAR[3]) / EMU, maxSz, fk); var s = f.paras[0].sz; if (s < sz) sz = s; if (!f.fit) all = false; });
+        return { sz: sz, fit: all };
+      };
+      var headCells = [], bodyCells = [];
+      grid.forEach(function (r, ri) { r.forEach(function (t, ci) { (ri === 0 ? headCells : bodyCells).push({ t: t, ci: ci, b: ci === 0 }); }); });
+      var fh = fitCells(headCells, 20, true), fb = fitCells(bodyCells, 18, false);
+      var cells = grid.map(function (r, ri) {
+        return r.map(function (t, ci) {
+          var head = ri === 0, lab6 = ci === 0 && !head;
+          var sym = !head && ci > 0 && /^[○◯◎△▲×✕✖〇ー−-]$/.test(t);
+          return { t: t, sz: head ? fh.sz : sym ? Math.max(fb.sz, Math.min(28, Math.round(fb.sz * 1.4), Math.floor((rh6 - MAR[2] - MAR[3]) / EMU / LS))) : fb.sz, b: head || lab6, c: head ? P.on : P.ink, fill: head ? P.m : lab6 ? P.tint : "FFFFFF", al: ci === 0 && !head ? "l" : "ctr" };
+        });
+      });
+      shapes.push({ k: "tbl", nm: "比較表", x: x0, y: y0, cols: cols, rows: rhs, cells: cells, mar: MAR, border: P.grid, fit: fh.fit && fb.fit, lab: "表" });
+    } else if (T === "timeline") {
+      var n7 = items.length, ly = Math.round(y0 + ch * 0.42), sp7 = cw / Math.max(1, n7), dd = Math.round(Math.min(H * 0.05, sp7 * 0.3));
+      cx({ nm: "時間の線", x1: x0, y1: ly, x2: x1, y2: ly, c: P.line, w: 38100, tail: true });
+      var dateC = contrast(P.m, "FFFFFF") >= 4.5 ? P.m : P.ink;
+      items.forEach(function (it, i) {
+        var mx7 = x0 + sp7 * (i + 0.5), tw = Math.round(sp7 * 0.94), tx = Math.round(mx7 - tw / 2);
+        shapes.push({ k: "sp", nm: "点" + (i + 1), g: "ellipse", x: Math.round(mx7 - dd / 2), y: Math.round(ly - dd / 2), w: dd, h: dd, fill: P.m, ln: { c: "FFFFFF", w: 25400 }, paras: [], fit: true });
+        if (it.h) sp({ nm: "日付" + (i + 1), it: it.i, grp: "th", shrink: "b", g: "rect", tb: true, x: tx, y: y0, w: tw, h: Math.round(ly - dd - y0), paras: [{ t: it.h, b: true, c: dateC }], max: 20, anchor: "b", ins: [18000, 18000, 18000, 18000] });
+        if (it.d) sp({ nm: "出来事" + (i + 1), it: it.i, grp: "td", shrink: "t", g: "rect", tb: true, x: tx, y: Math.round(ly + dd), w: tw, h: Math.round(y1 - ly - dd), paras: [{ t: it.d, c: P.ink }], max: 18, anchor: "t", ins: [18000, 18000, 18000, 18000] });
+      });
+    }
+    // 大きさをそろえる。説明は見出しの8割以上(入るとき)
+    ["n", "q", "ax"].forEach(function (g) { unify(g); });
+    // 説明は見出しより大きくしない(説明を先に小さくする)。フローは、説明を見出しの8割以上に
+    [["fh", "fd"], ["ph", "pd"], ["th", "td"]].forEach(function (g) {
+      var hs = unify(g[0]), ds = unify(g[1], g[0] === "fh" ? 18 : 0);
+      if (hs && ds > hs) ds = unify(g[1], hs);
+      if (g[0] === "fh" && ds && hs && ds < hs * 0.8) unify("fh", Math.max(MINPT, Math.floor(ds / 0.8 * 2) / 2));
+    });
+    shapes.forEach(shrink);
+    // 図のまとまりを、タイトルの下の広さの上下まん中に置く
+    var ys = [], ye = [];
+    shapes.slice(start).forEach(function (o) {
+      if (o.k === "cx") { ys.push(Math.min(o.y1, o.y2)); ye.push(Math.max(o.y1, o.y2)); }
+      else if (o.k === "tbl") { ys.push(o.y); ye.push(o.y + o.rows.reduce(function (s, v) { return s + v; }, 0)); }
+      else { ys.push(o.y); ye.push(o.y + o.h); }
+    });
+    if (ys.length) {
+      var gt = Math.min.apply(null, ys), gb = Math.max.apply(null, ye), dy = gb - gt < ch ? Math.round(y0 + (ch - (gb - gt)) / 2 - gt) : y0 - gt;
+      if (dy) shapes.slice(start).forEach(function (o) { if (o.k === "cx") { o.y1 += dy; o.y2 += dy; } else o.y += dy; });
+    }
+    if (CREDIT) sp({ nm: "クレジット(消せます)", g: "rect", tb: true, x: Math.round(W * 0.6), y: Math.round(H * 0.94), w: Math.round(W * 0.4 - W * 0.02), h: Math.round(H * 0.05), paras: [{ t: "図解メーカーで作成", c: "8A8F99" }], max: 10, al: "r", ins: [0, 0, 0, 0] });
+    // はみ出し: 要素の番号(入力欄の番号)とそれ以外
+    var missIdx = [], missLab = [];
+    shapes.forEach(function (o) {
+      if (o.fit !== false) return;
+      if (o.it != null) { if (missIdx.indexOf(o.it) < 0) missIdx.push(o.it); }
+      else if (o.lab && missLab.indexOf(o.lab) < 0) missLab.push(o.lab);
+    });
+    missIdx.sort(function (a, b) { return a - b; });
+    var missList = missIdx.map(function (i) { return T === "matrix" ? QN[i] : (i + 1) + "番"; }).concat(missLab);
+    return { W: W, H: H, shapes: shapes, miss: missList.length, missIdx: missIdx, missList: missList, font: FONTS[fk], fontKey: fk, ls: LS };
+  }
+
+  // ===== canvasに描く =====
+  function geomPath(c, g, x, y, w, h, av) {
+    var ss = Math.min(w, h), a;
+    c.beginPath();
+    if (g === "roundRect") { a = Math.min(50000, av && av.adj != null ? av.adj : 16667); var r = ss * a / 100000; c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); }
+    else if (g === "ellipse") c.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
+    else if (g === "chevron") { var p = ss * Math.min(100000 * w / ss, av.adj) / 100000; c.moveTo(x, y); c.lineTo(x + w - p, y); c.lineTo(x + w, y + h / 2); c.lineTo(x + w - p, y + h); c.lineTo(x, y + h); c.lineTo(x + p, y + h / 2); }
+    else if (g === "homePlate") { var p2 = ss * Math.min(100000 * w / ss, av.adj) / 100000; c.moveTo(x, y); c.lineTo(x + w - p2, y); c.lineTo(x + w, y + h / 2); c.lineTo(x + w - p2, y + h); c.lineTo(x, y + h); }
+    else if (g === "trapezoid") { var i2 = ss * av.adj / 100000; c.moveTo(x, y + h); c.lineTo(x + i2, y); c.lineTo(x + w - i2, y); c.lineTo(x + w, y + h); }
+    else if (g === "rightArrow") { var dy1 = h * av.adj1 / 200000, hx = x + w - ss * av.adj2 / 100000; c.moveTo(x, y + h / 2 - dy1); c.lineTo(hx, y + h / 2 - dy1); c.lineTo(hx, y); c.lineTo(x + w, y + h / 2); c.lineTo(hx, y + h); c.lineTo(hx, y + h / 2 + dy1); c.lineTo(x, y + h / 2 + dy1); }
+    else if (g === "downArrow") { var dx1 = w * av.adj1 / 200000, hy = y + h - ss * av.adj2 / 100000; c.moveTo(x + w / 2 - dx1, y); c.lineTo(x + w / 2 + dx1, y); c.lineTo(x + w / 2 + dx1, hy); c.lineTo(x + w, hy); c.lineTo(x + w / 2, y + h); c.lineTo(x, hy); c.lineTo(x + w / 2 - dx1, hy); }
+    else c.rect(x, y, w, h);
+    c.closePath();
+  }
+  // 文字はピクセルの座標で描く(EMUの座標のままだと文字の大きさが大きすぎて描けないため)
+  function drawText(c, s, css, x, y, w, h, al, anchor, paras) {
+    var k = c.getTransform().a; c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+    x *= k; y *= k; w *= k; h *= k; s *= k;
+    var tot = 0; paras.forEach(function (p, i) { tot += (p.lines.length * p.sz * LS + (i ? p.sz * PB : 0)) * s; });
+    var cy = anchor === "t" ? y : anchor === "b" ? y + h - tot : y + (h - tot) / 2;
+    c.textBaseline = "middle"; c.textAlign = al === "l" ? "left" : al === "r" ? "right" : "center";
+    var tx = al === "l" ? x : al === "r" ? x + w : x + w / 2;
+    paras.forEach(function (p, i) {
+      if (i) cy += p.sz * PB * s;
+      c.font = (p.b ? "bold " : "") + (p.sz * s) + "px " + css; c.fillStyle = "#" + p.c;
+      p.lines.forEach(function (ln) { c.fillText(ln, tx, cy + p.sz * s * LS / 2); cy += p.sz * s * LS; });
+    });
+    c.restore();
+  }
+  // opt.mark: はみ出した図形に赤い点線(画面の見本だけ)、opt.ghost: 空のときの例(うすく表示)
+  function draw(L, canvas, opt) {
+    opt = opt || {};
+    LS = L.ls;
+    var c = canvas.getContext("2d"), k = canvas.width / L.W, s = canvas.width / (L.W / EMU);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.fillStyle = "#fff"; c.fillRect(0, 0, canvas.width, canvas.height);
+    if (opt.ghost) c.globalAlpha = 0.4;
+    c.setTransform(k, 0, 0, k, 0, 0);
+    var sE = s / k; // 1pt あたりのEMU座標での大きさ
+    L.shapes.forEach(function (o) {
+      if (o.k === "sp") {
+        if (o.fill || o.ln) { geomPath(c, o.g, o.x, o.y, o.w, o.h, o.av); if (o.fill) { c.fillStyle = "#" + o.fill; c.fill(); } if (o.ln) { c.strokeStyle = "#" + o.ln.c; c.lineWidth = o.ln.w; c.stroke(); } }
+        if (o.paras && o.paras.length) { var r = o.tr, ins = o.ins; drawText(c, sE, L.font.css, o.x + r[0] + ins[0], o.y + r[1] + ins[1], r[2] - r[0] - ins[0] - ins[2], r[3] - r[1] - ins[1] - ins[3], o.al, o.anchor, o.paras); }
+      } else if (o.k === "cx") {
+        var lw = o.w, hl = lw * 3.2, hw = lw * 2.2;
+        var vx = o.x2 - o.x1, vy = o.y2 - o.y1, L2 = Math.sqrt(vx * vx + vy * vy) || 1, ux = vx / L2, uy = vy / L2;
+        c.strokeStyle = c.fillStyle = "#" + o.c; c.lineWidth = lw;
+        c.beginPath(); c.moveTo(o.x1 + (o.head ? ux * hl * 0.8 : 0), o.y1 + (o.head ? uy * hl * 0.8 : 0)); c.lineTo(o.x2 - (o.tail ? ux * hl * 0.8 : 0), o.y2 - (o.tail ? uy * hl * 0.8 : 0)); c.stroke();
+        var tri = function (px, py, dx, dy) { c.beginPath(); c.moveTo(px, py); c.lineTo(px - dx * hl - dy * hw, py - dy * hl + dx * hw); c.lineTo(px - dx * hl + dy * hw, py - dy * hl - dx * hw); c.closePath(); c.fill(); };
+        if (o.tail) tri(o.x2, o.y2, ux, uy);
+        if (o.head) tri(o.x1, o.y1, -ux, -uy);
+      } else if (o.k === "tbl") {
+        var y = o.y;
+        o.rows.forEach(function (rh, ri) {
+          var x = o.x;
+          o.cols.forEach(function (cw, ci) {
+            var ce = o.cells[ri][ci];
+            c.fillStyle = "#" + ce.fill; c.fillRect(x, y, cw, rh);
+            c.strokeStyle = "#" + o.border; c.lineWidth = 12700; c.strokeRect(x, y, cw, rh);
+            if (ce.t) { var aw = (cw - o.mar[0] - o.mar[1]) / EMU; var ln = wrap(ce.t, Math.max(0.5, aw * 0.93 / ce.sz), L.fontKey, ce.b); drawText(c, sE, L.font.css, x + o.mar[0], y + o.mar[2], cw - o.mar[0] - o.mar[1], rh - o.mar[2] - o.mar[3], ce.al, "ctr", [{ sz: ce.sz, b: ce.b, c: ce.c, lines: ln }]); }
+            x += cw;
+          });
+          y += rh;
+        });
+      }
+    });
+    if (opt.mark) L.shapes.forEach(function (o) {
+      if (o.fit !== false) return;
+      var w = o.k === "tbl" ? o.cols.reduce(function (a, v) { return a + v; }, 0) : o.w, h = o.k === "tbl" ? o.rows.reduce(function (a, v) { return a + v; }, 0) : o.h;
+      c.save(); c.globalAlpha = 1; c.strokeStyle = "#D11A2A"; c.lineWidth = 38100; c.setLineDash([76200, 50800]); c.strokeRect(o.x - 25400, o.y - 25400, w + 50800, h + 50800); c.restore();
+    });
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.globalAlpha = 1;
+    if (opt.ghost) {
+      var t = "見本(例)です。文字を入れると、ここが変わります", fs = Math.round(canvas.width / 48);
+      c.font = "bold " + fs + "px " + L.font.css; c.textAlign = "center"; c.textBaseline = "middle";
+      var tw = c.measureText(t).width + fs * 2, bx = (canvas.width - tw) / 2, by = canvas.height - fs * 3.2;
+      c.fillStyle = "rgba(13,74,64,.92)"; c.fillRect(bx, by, tw, fs * 2); c.fillStyle = "#fff"; c.fillText(t, canvas.width / 2, by + fs);
+    }
+  }
+
+  // ===== pptx(OOXML)を組み立てる =====
+  var NS = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"';
+  var XH = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  var R_ = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/";
+  function I(v) { return String(Math.round(v)); }
+  function fontXml(f) { return '<a:latin typeface="' + xesc(f) + '"/><a:ea typeface="' + xesc(f) + '"/>'; }
+  function runXml(p, font) {
+    var sz = I(p.sz * 100), lang = ' lang="ja-JP" altLang="en-US"';
+    var r = p.t ? '<a:r><a:rPr' + lang + ' sz="' + sz + '" b="' + (p.b ? 1 : 0) + '" dirty="0"><a:solidFill><a:srgbClr val="' + p.c + '"/></a:solidFill>' + fontXml(font) + '</a:rPr><a:t>' + xesc(p.t) + '</a:t></a:r>' : "";
+    return r + '<a:endParaRPr' + lang + ' sz="' + sz + '" b="' + (p.b ? 1 : 0) + '" dirty="0"><a:solidFill><a:srgbClr val="' + p.c + '"/></a:solidFill>' + fontXml(font) + '</a:endParaRPr>';
+  }
+  function parasXml(paras, al, font) {
+    if (!paras.length) return '<a:p><a:pPr algn="' + al + '"/><a:endParaRPr lang="ja-JP" altLang="en-US" dirty="0"/></a:p>';
+    return paras.map(function (p, i) {
+      return '<a:p><a:pPr algn="' + al + '"><a:lnSpc><a:spcPts val="' + I(p.sz * LS * 100) + '"/></a:lnSpc>' + (i ? '<a:spcBef><a:spcPts val="' + I(p.sz * PB * 100) + '"/></a:spcBef>' : '<a:spcBef><a:spcPts val="0"/></a:spcBef>') + '<a:buNone/></a:pPr>' + runXml(p, font) + '</a:p>';
+    }).join("");
+  }
+  function avXml(av) { if (!av) return "<a:avLst/>"; return "<a:avLst>" + Object.keys(av).map(function (k) { return '<a:gd name="' + k + '" fmla="val ' + I(av[k]) + '"/>'; }).join("") + "</a:avLst>"; }
+  function slideXml(L) {
+    LS = L.ls;
+    var id = 1, font = L.font.pp, out = [];
+    L.shapes.forEach(function (o) {
+      id++;
+      var nm = xesc(o.nm || "図形");
+      if (o.k === "sp") {
+        var fill = o.fill ? '<a:solidFill><a:srgbClr val="' + o.fill + '"/></a:solidFill>' : "<a:noFill/>";
+        var ln = o.ln ? '<a:ln w="' + I(o.ln.w) + '"><a:solidFill><a:srgbClr val="' + o.ln.c + '"/></a:solidFill></a:ln>' : "<a:ln><a:noFill/></a:ln>";
+        out.push('<p:sp><p:nvSpPr><p:cNvPr id="' + id + '" name="' + nm + '"/><p:cNvSpPr' + (o.tb ? ' txBox="1"' : "") + '/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="' + I(o.x) + '" y="' + I(o.y) + '"/><a:ext cx="' + I(Math.max(0, o.w)) + '" cy="' + I(Math.max(0, o.h)) + '"/></a:xfrm><a:prstGeom prst="' + o.g + '">' + avXml(o.av) + '</a:prstGeom>' + fill + ln + '</p:spPr>' +
+          '<p:txBody><a:bodyPr wrap="square" lIns="' + I(o.ins ? o.ins[0] : INS[0]) + '" tIns="' + I(o.ins ? o.ins[1] : INS[1]) + '" rIns="' + I(o.ins ? o.ins[2] : INS[2]) + '" bIns="' + I(o.ins ? o.ins[3] : INS[3]) + '" rtlCol="0" anchor="' + (o.anchor || "ctr") + '"><a:noAutofit/></a:bodyPr><a:lstStyle/>' + parasXml(o.paras || [], o.al || "ctr", font) + '</p:txBody></p:sp>');
+      } else if (o.k === "cx") {
+        var fx = o.x2 < o.x1, fy = o.y2 < o.y1, x = Math.min(o.x1, o.x2), y = Math.min(o.y1, o.y2);
+        out.push('<p:cxnSp><p:nvCxnSpPr><p:cNvPr id="' + id + '" name="' + nm + '"/><p:cNvCxnSpPr/><p:nvPr/></p:nvCxnSpPr><p:spPr><a:xfrm' + (fx ? ' flipH="1"' : "") + (fy ? ' flipV="1"' : "") + '><a:off x="' + I(x) + '" y="' + I(y) + '"/><a:ext cx="' + I(Math.abs(o.x2 - o.x1)) + '" cy="' + I(Math.abs(o.y2 - o.y1)) + '"/></a:xfrm><a:prstGeom prst="straightConnector1"><a:avLst/></a:prstGeom><a:ln w="' + I(o.w) + '"><a:solidFill><a:srgbClr val="' + o.c + '"/></a:solidFill>' + (o.head ? '<a:headEnd type="triangle"/>' : "") + (o.tail ? '<a:tailEnd type="triangle"/>' : "") + '</a:ln></p:spPr></p:cxnSp>');
+      } else if (o.k === "tbl") {
+        var b = '<a:solidFill><a:srgbClr val="' + o.border + '"/></a:solidFill>', bl = function (t) { return '<a:' + t + ' w="12700" cap="flat" cmpd="sng" algn="ctr">' + b + '<a:prstDash val="solid"/></a:' + t + '>'; };
+        var W2 = o.cols.reduce(function (s, v) { return s + v; }, 0), H2 = o.rows.reduce(function (s, v) { return s + v; }, 0);
+        var rows = o.rows.map(function (rh, ri) {
+          return '<a:tr h="' + I(rh) + '">' + o.cols.map(function (_, ci) {
+            var ce = o.cells[ri][ci];
+            return '<a:tc><a:txBody><a:bodyPr/><a:lstStyle/>' + parasXml(ce.t ? [{ t: ce.t, sz: ce.sz, b: ce.b, c: ce.c }] : [{ t: "", sz: ce.sz, b: ce.b, c: ce.c }], ce.al, font) + '</a:txBody><a:tcPr marL="' + o.mar[0] + '" marR="' + o.mar[1] + '" marT="' + o.mar[2] + '" marB="' + o.mar[3] + '" anchor="ctr">' + bl("lnL") + bl("lnR") + bl("lnT") + bl("lnB") + '<a:solidFill><a:srgbClr val="' + ce.fill + '"/></a:solidFill></a:tcPr></a:tc>';
+          }).join("") + '</a:tr>';
+        }).join("");
+        out.push('<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="' + id + '" name="' + nm + '"/><p:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></p:cNvGraphicFramePr><p:nvPr/></p:nvGraphicFramePr><p:xfrm><a:off x="' + I(o.x) + '" y="' + I(o.y) + '"/><a:ext cx="' + I(W2) + '" cy="' + I(H2) + '"/></p:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table"><a:tbl><a:tblPr/><a:tblGrid>' + o.cols.map(function (w) { return '<a:gridCol w="' + I(w) + '"/>'; }).join("") + '</a:tblGrid>' + rows + '</a:tbl></a:graphicData></a:graphic></p:graphicFrame>');
+      }
+    });
+    return XH + '<p:sld ' + NS + '><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>' + out.join("") + '</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>';
+  }
+  function lvls(sz, step, bullets) {
+    var s = "";
+    for (var i = 1; i <= 9; i++) {
+      var mar = bullets ? [342900, 742950, 1143000, 1600200, 2057400, 2514600, 2971800, 3429000, 3886200][i - 1] : (i - 1) * 457200;
+      var ind = bullets ? (i === 1 ? -342900 : i === 2 ? -285750 : -228600) : null;
+      var z = bullets ? [3200, 2800, 2400, 2000, 2000, 2000, 2000, 2000, 2000][i - 1] : sz;
+      s += '<a:lvl' + i + 'pPr marL="' + mar + '"' + (ind != null ? ' indent="' + ind + '"' : "") + ' algn="l" defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">' + (bullets ? '<a:spcBef><a:spcPct val="20000"/></a:spcBef><a:buFont typeface="Arial"/><a:buChar char="' + (i % 2 === 0 ? "–" : "•") + '"/>' : "") + '<a:defRPr sz="' + z + '" kern="1200"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="+mn-lt"/><a:ea typeface="+mn-ea"/><a:cs typeface="+mn-cs"/></a:defRPr></a:lvl' + i + 'pPr>';
+    }
+    return s;
+  }
+  function themeXml(font) {
+    var f = xesc(font), fs = '<a:latin typeface="' + f + '"/><a:ea typeface="' + f + '"/><a:cs typeface=""/><a:font script="Jpan" typeface="' + f + '"/>';
+    var sh = function (v) { return '<a:effectStyle><a:effectLst><a:outerShdw blurRad="40000" dist="' + v + '" dir="5400000" rotWithShape="0"><a:srgbClr val="000000"><a:alpha val="35000"/></a:srgbClr></a:outerShdw></a:effectLst></a:effectStyle>'; };
+    var grad = '<a:gradFill rotWithShape="1"><a:gsLst><a:gs pos="0"><a:schemeClr val="phClr"><a:tint val="50000"/><a:satMod val="300000"/></a:schemeClr></a:gs><a:gs pos="100000"><a:schemeClr val="phClr"><a:tint val="15000"/><a:satMod val="350000"/></a:schemeClr></a:gs></a:gsLst><a:lin ang="16200000" scaled="1"/></a:gradFill>';
+    var ln = function (w) { return '<a:ln w="' + w + '" cap="flat" cmpd="sng" algn="ctr"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:prstDash val="solid"/></a:ln>'; };
+    var clr = function (n, v) { return '<a:' + n + '><a:srgbClr val="' + v + '"/></a:' + n + '>'; };
+    return XH + '<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Office Theme"><a:themeElements><a:clrScheme name="Office"><a:dk1><a:sysClr val="windowText" lastClr="000000"/></a:dk1><a:lt1><a:sysClr val="window" lastClr="FFFFFF"/></a:lt1>' +
+      clr("dk2", "1F497D") + clr("lt2", "EEECE1") + clr("accent1", "4F81BD") + clr("accent2", "C0504D") + clr("accent3", "9BBB59") + clr("accent4", "8064A2") + clr("accent5", "4BACC6") + clr("accent6", "F79646") + clr("hlink", "0000FF") + clr("folHlink", "800080") +
+      '</a:clrScheme><a:fontScheme name="Office"><a:majorFont>' + fs + '</a:majorFont><a:minorFont>' + fs + '</a:minorFont></a:fontScheme><a:fmtScheme name="Office"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill>' + grad + grad + '</a:fillStyleLst><a:lnStyleLst>' + ln(9525) + ln(25400) + ln(38100) + '</a:lnStyleLst><a:effectStyleLst>' + sh(20000) + sh(23000) + sh(23000) + '</a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill>' + grad + grad + '</a:bgFillStyleLst></a:fmtScheme></a:themeElements><a:objectDefaults/><a:extraClrSchemeLst/></a:theme>';
+  }
+  function grpXml() { return '<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>'; }
+  function phXml(id, name, type, extra, x, y, w, h, body, al) {
+    return '<p:sp><p:nvSpPr><p:cNvPr id="' + id + '" name="' + name + '"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="' + type + '"' + extra + '/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="' + I(x) + '" y="' + I(y) + '"/><a:ext cx="' + I(w) + '" cy="' + I(h) + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr vert="horz" lIns="91440" tIns="45720" rIns="91440" bIns="45720" rtlCol="0"' + (body ? "" : ' anchor="ctr"') + '>' + (type === "title" || type === "body" ? "<a:normAutofit/>" : "") + '</a:bodyPr><a:lstStyle>' + (al ? '<a:lvl1pPr algn="' + al + '"><a:defRPr sz="1200"><a:solidFill><a:schemeClr val="tx1"><a:tint val="75000"/></a:schemeClr></a:solidFill></a:defRPr></a:lvl1pPr>' : "") + '</a:lstStyle><a:p><a:endParaRPr lang="ja-JP" altLang="en-US"/></a:p></p:txBody></p:sp>';
+  }
+  function masterXml(W, H) {
+    var m = W / 9144000, mx = Math.round(457200 * m), cw = W - mx * 2;
+    return XH + '<p:sldMaster ' + NS + '><p:cSld><p:bg><p:bgRef idx="1001"><a:schemeClr val="bg1"/></p:bgRef></p:bg><p:spTree>' + grpXml() +
+      phXml(2, "Title Placeholder 1", "title", "", mx, 274638, cw, 1143000, false) +
+      phXml(3, "Text Placeholder 2", "body", ' idx="1"', mx, 1600200, cw, 4525963, true) +
+      phXml(4, "Date Placeholder 3", "dt", ' sz="half" idx="2"', mx, 6356350, Math.round(2133600 * m), 365125, false, "l") +
+      phXml(5, "Footer Placeholder 4", "ftr", ' sz="quarter" idx="3"', Math.round(3124200 * m), 6356350, Math.round(2895600 * m), 365125, false, "ctr") +
+      phXml(6, "Slide Number Placeholder 5", "sldNum", ' sz="quarter" idx="4"', Math.round(6553200 * m), 6356350, Math.round(2133600 * m), 365125, false, "r") +
+      '</p:spTree></p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/><p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst><p:txStyles><p:titleStyle><a:lvl1pPr algn="ctr" defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1"><a:spcBef><a:spcPct val="0"/></a:spcBef><a:buNone/><a:defRPr sz="4400" kern="1200"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="+mj-lt"/><a:ea typeface="+mj-ea"/><a:cs typeface="+mj-cs"/></a:defRPr></a:lvl1pPr></p:titleStyle><p:bodyStyle>' + lvls(0, 0, true) + '</p:bodyStyle><p:otherStyle><a:defPPr><a:defRPr lang="ja-JP"/></a:defPPr>' + lvls(1800, 0, false) + '</p:otherStyle></p:txStyles></p:sldMaster>';
+  }
+  function layoutXml() {
+    return XH + '<p:sldLayout ' + NS + ' type="blank" preserve="1"><p:cSld name="Blank"><p:spTree>' + grpXml() + '</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>';
+  }
+  function relsXml(list) { return XH + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + list.map(function (r, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="' + r[0] + '" Target="' + r[1] + '"/>'; }).join("") + '</Relationships>'; }
+  function isoNow() { return new Date().toISOString().replace(/\.\d+Z$/, "Z"); }
+  // Ls: スライドごとの組み立て結果。titleはファイルの情報(タイトル)に入れる
+  function makePptx(Ls, title, font) {
+    var W = Ls[0].W, H = Ls[0].H, n = Ls.length, CT = "application/vnd.openxmlformats-officedocument.";
+    var ct = XH + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/ppt/presentation.xml" ContentType="' + CT + 'presentationml.presentation.main+xml"/><Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="' + CT + 'presentationml.slideMaster+xml"/><Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="' + CT + 'presentationml.slideLayout+xml"/>' +
+      Ls.map(function (_, i) { return '<Override PartName="/ppt/slides/slide' + (i + 1) + '.xml" ContentType="' + CT + 'presentationml.slide+xml"/>'; }).join("") +
+      '<Override PartName="/ppt/presProps.xml" ContentType="' + CT + 'presentationml.presProps+xml"/><Override PartName="/ppt/viewProps.xml" ContentType="' + CT + 'presentationml.viewProps+xml"/><Override PartName="/ppt/theme/theme1.xml" ContentType="' + CT + 'theme+xml"/><Override PartName="/ppt/tableStyles.xml" ContentType="' + CT + 'presentationml.tableStyles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="' + CT + 'extended-properties+xml"/></Types>';
+    var rootRels = relsXml([[R_ + "officeDocument", "ppt/presentation.xml"], ["http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties", "docProps/core.xml"], [R_ + "extended-properties", "docProps/app.xml"]]);
+    var presRels = [[R_ + "slideMaster", "slideMasters/slideMaster1.xml"], [R_ + "presProps", "presProps.xml"], [R_ + "viewProps", "viewProps.xml"], [R_ + "theme", "theme/theme1.xml"], [R_ + "tableStyles", "tableStyles.xml"]];
+    Ls.forEach(function (_, i) { presRels.push([R_ + "slide", "slides/slide" + (i + 1) + ".xml"]); });
+    var pres = XH + '<p:presentation ' + NS + ' saveSubsetFonts="1"><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:sldIdLst>' + Ls.map(function (_, i) { return '<p:sldId id="' + (256 + i) + '" r:id="rId' + (6 + i) + '"/>'; }).join("") + '</p:sldIdLst><p:sldSz cx="' + W + '" cy="' + H + '"' + (W === 9144000 ? ' type="screen4x3"' : "") + '/><p:notesSz cx="6858000" cy="9144000"/><p:defaultTextStyle><a:defPPr><a:defRPr lang="ja-JP"/></a:defPPr>' + lvls(1800, 0, false) + '</p:defaultTextStyle></p:presentation>';
+    var app = XH + '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><TotalTime>0</TotalTime><Words>0</Words><Application>図解メーカー</Application><PresentationFormat>' + (W === 9144000 ? "画面に合わせる (4:3)" : "ワイド画面") + '</PresentationFormat><Paragraphs>0</Paragraphs><Slides>' + n + '</Slides><Notes>0</Notes><HiddenSlides>0</HiddenSlides><MMClips>0</MMClips><ScaleCrop>false</ScaleCrop><LinksUpToDate>false</LinksUpToDate><SharedDoc>false</SharedDoc><HyperlinksChanged>false</HyperlinksChanged><AppVersion>16.0000</AppVersion></Properties>';
+    var now = isoNow();
+    var core = XH + '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>' + xesc(title) + '</dc:title><dc:creator></dc:creator><cp:lastModifiedBy></cp:lastModifiedBy><cp:revision>1</cp:revision><dcterms:created xsi:type="dcterms:W3CDTF">' + now + '</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">' + now + '</dcterms:modified></cp:coreProperties>';
+    var presProps = XH + '<p:presentationPr ' + NS + '/>';
+    var viewProps = XH + '<p:viewPr ' + NS + ' lastView="sldThumbnailView"><p:normalViewPr><p:restoredLeft sz="15620"/><p:restoredTop sz="94660"/></p:normalViewPr><p:gridSpacing cx="76200" cy="76200"/></p:viewPr>';
+    var tStyles = XH + '<a:tblStyleLst xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" def="{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}"/>';
+    var files = [
+      ["[Content_Types].xml", ct], ["_rels/.rels", rootRels], ["docProps/app.xml", app], ["docProps/core.xml", core],
+      ["ppt/presentation.xml", pres], ["ppt/_rels/presentation.xml.rels", relsXml(presRels)],
+      ["ppt/presProps.xml", presProps], ["ppt/viewProps.xml", viewProps], ["ppt/tableStyles.xml", tStyles],
+      ["ppt/theme/theme1.xml", themeXml(font)],
+      ["ppt/slideMasters/slideMaster1.xml", masterXml(W, H)], ["ppt/slideMasters/_rels/slideMaster1.xml.rels", relsXml([[R_ + "slideLayout", "../slideLayouts/slideLayout1.xml"], [R_ + "theme", "../theme/theme1.xml"]])],
+      ["ppt/slideLayouts/slideLayout1.xml", layoutXml()], ["ppt/slideLayouts/_rels/slideLayout1.xml.rels", relsXml([[R_ + "slideMaster", "../slideMasters/slideMaster1.xml"]])]
+    ];
+    Ls.forEach(function (L, i) {
+      files.push(["ppt/slides/slide" + (i + 1) + ".xml", slideXml(L)]);
+      files.push(["ppt/slides/_rels/slide" + (i + 1) + ".xml.rels", relsXml([[R_ + "slideLayout", "../slideLayouts/slideLayout1.xml"]])]);
+    });
+    var enc = new TextEncoder();
+    return makeZip(files.map(function (f) { return { name: f[0], data: enc.encode(f[1]) }; }), "application/vnd.openxmlformats-officedocument.presentationml.presentation");
+  }
+
+  // ===== ZIP(無圧縮) =====
+  var CRC = (function () { var t = new Uint32Array(256); for (var n = 0; n < 256; n++) { var c = n; for (var j = 0; j < 8; j++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(b) { var c = 0xffffffff; for (var i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+  function makeZip(files, type) {
+    var enc = new TextEncoder(), parts = [], central = [], offset = 0;
+    var d = new Date(), dt = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xFFFF, dd = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF;
+    files.forEach(function (f) {
+      var name = enc.encode(f.name), data = f.data, crc = crc32(data);
+      var h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+      h.setUint16(10, dt, true); h.setUint16(12, dd, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true);
+      h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+      parts.push(new Uint8Array(h.buffer), name, data);
+      var c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+      c.setUint16(12, dt, true); c.setUint16(14, dd, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true);
+      c.setUint16(28, name.length, true); c.setUint32(42, offset, true);
+      central.push(new Uint8Array(c.buffer), name);
+      offset += 30 + name.length + data.length;
+    });
+    var csize = central.reduce(function (s, p) { return s + p.length; }, 0);
+    var e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, offset, true);
+    return new Blob(parts.concat(central, [new Uint8Array(e.buffer)]), { type: type || "application/zip" });
+  }
+
+  // ===== 入力の状態 =====
+  var D;
+  function blankTable() { return { cols: 3, head: ["", "", "", ""], rows: [["", "", "", ""], ["", "", "", ""], ["", "", "", ""]] }; }
+  function defaults() { return { v: 1, type: "flow", title: "", items: [{ h: "", d: "" }, { h: "", d: "" }, { h: "", d: "" }], dir: "h", shape: "round", ax: ["", "", "", ""], tbl: blankTable(), color: "navy", custom: "2A7F62", ratio: "169", font: "meiryo" }; }
+  function sanitize(o) {
+    var d = defaults();
+    if (!o || typeof o !== "object") return d;
+    if (has(TYPES, o.type)) d.type = o.type;
+    d.title = clean(o.title, 60);
+    if (Array.isArray(o.items)) { d.items = o.items.filter(function (x) { return x && typeof x === "object"; }).slice(0, MAXITEMS).map(function (x) { return { h: clean(x.h, LH), d: clean(x.d, LD) }; }); if (!d.items.length) d.items = defaults().items; }
+    if (o.dir === "v") d.dir = "v";
+    if (o.shape === "chevron") d.shape = "chevron";
+    if (Array.isArray(o.ax)) d.ax = [0, 1, 2, 3].map(function (i) { return clean(o.ax[i], 20); });
+    if (o.tbl && typeof o.tbl === "object") {
+      var t = o.tbl, cols = Math.max(2, Math.min(4, parseInt(t.cols, 10) || 3));
+      d.tbl = { cols: cols, head: [0, 1, 2, 3, 4].map(function (i) { return clean(Array.isArray(t.head) ? t.head[i] : "", LC); }), rows: [] };
+      (Array.isArray(t.rows) ? t.rows : []).slice(0, 8).forEach(function (r) { if (Array.isArray(r)) d.tbl.rows.push([0, 1, 2, 3, 4].map(function (i) { return clean(r[i], LC); })); });
+      while (d.tbl.rows.length < 2) d.tbl.rows.push(["", "", "", "", ""]);
+    }
+    if (has(COLORS, o.color) || (o.color === "custom" && FULL)) d.color = o.color;
+    if (typeof o.custom === "string" && /^[0-9A-Fa-f]{6}$/.test(o.custom)) d.custom = o.custom.toUpperCase();
+    if (o.ratio === "43") d.ratio = "43";
+    if (has(FONTS, o.font)) d.font = o.font;
+    return d;
+  }
+  function snapshot() { return JSON.parse(JSON.stringify(D)); }
+  function keepOff() { try { return localStorage.getItem(STORE + ":off") === "1"; } catch (e) { return false; } }
+  function save() { try { if (!$("chkKeep").checked) return; localStorage.setItem(STORE, JSON.stringify(snapshot())); } catch (e) {} }
+  function load() {
+    try {
+      if (keepOff()) { $("chkKeep").checked = false; return false; }
+      var o = JSON.parse(localStorage.getItem(STORE) || "null"); if (!o || typeof o !== "object") return false;
+      D = sanitize(o); return true;
+    } catch (e) { return false; }
+  }
+
+  // ===== 入力欄 =====
+  function radio(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ""; }
+  function setRadio(name, v) { var r = document.querySelector('input[name="' + name + '"][value="' + v + '"]'); if (r) r.checked = true; }
+  var colorBox = $("colors");
+  Object.keys(COLORS).forEach(function (k) {
+    var lb = document.createElement("label"), inp = document.createElement("input"), sw = cell("span", "sw");
+    inp.type = "radio"; inp.name = "zcolor"; inp.value = k; sw.style.background = "#" + COLORS[k].m; sw.setAttribute("aria-hidden", "true");
+    lb.appendChild(inp); lb.appendChild(sw); lb.appendChild(document.createTextNode(COLORS[k].n)); colorBox.appendChild(lb);
+  });
+  
+
+  var ITEM_LABELS = {
+    flow: ["見出し", "説明(なくても可)", "例: 申し込み", "例: フォームから送信"],
+    cycle: ["見出し", "説明(なくても可)", "例: 計画", "例: 目標と手順を決める"],
+    pyramid: ["見出し", "説明(なくても可・右に入ります)", "例: 理念", "例: 会社がめざすこと"],
+    matrix: ["見出し", "説明(なくても可)", "例: すぐやる", "例: 今日中に片づける"],
+    timeline: ["日付・時期", "出来事", "例: 2026年4月", "例: 企画スタート"]
+  };
+  var QN = ["左上", "右上", "左下", "右下"];
+  // 文字数の目安(超えても作れる。文字が小さくなるだけ)。[見出し, 説明]
+  function guide(T, n, i) {
+    if (T === "flow") return D.dir === "v" ? [14, 40] : n <= 4 ? [12, 40] : n === 5 ? [10, 30] : [8, 24];
+    if (T === "cycle") return n <= 4 ? [12, 50] : [10, 40];
+    if (T === "pyramid") return [i === 0 ? 12 : 16, 40];
+    if (T === "matrix") return [14, 50];
+    if (T === "timeline") return n <= 5 ? [12, 30] : [8, 20];
+    return [10, 12];
+  }
+  function visCount() { var lim = TYPES[D.type]; return Math.max(lim.min, Math.min(D.items.length, lim.max)); }
+  // 表示のために足した空の行は、操作したときだけ本当に足す
+  function padItems(n) { while (D.items.length < n) D.items.push({ h: "", d: "" }); }
+  function len(s) { return Array.from(s || "").length; }
+  function softMarks() {
+    var T = D.type, n = visCount();
+    $("items").querySelectorAll("input").forEach(function (inp) {
+      var lim;
+      if (T === "table") lim = +inp.dataset.r < 0 ? 10 : 12;
+      else lim = guide(T, n, +inp.dataset.i)[inp.dataset.f === "h" ? 0 : 1];
+      var over = len(inp.value) > lim;
+      inp.classList.toggle("soft", over);
+      if (over) inp.title = "目安の" + lim + "字より長めです(文字が小さくなります)"; else inp.removeAttribute("title");
+    });
+  }
+  function markMiss(idx) {
+    $("items").querySelectorAll(".item").forEach(function (row) {
+      var on = idx.indexOf(+row.dataset.i) >= 0, m = row.querySelector(".ovmsg");
+      row.classList.toggle("over", on);
+      if (m) m.textContent = on ? "文字が長く、図形からはみ出します。短くすると収まります。" : "";
+    });
+  }
+  function renderItems() {
+    var box = $("items"), T = D.type; box.textContent = "";
+    $("optFlow").classList.toggle("hidden", T !== "flow");
+    $("optMatrix").classList.toggle("hidden", T !== "matrix");
+    $("optTable").classList.toggle("hidden", T !== "table");
+    if (T === "table") return renderTable(box);
+    var lim = TYPES[T], lb = ITEM_LABELS[T], vis = visCount(), g = guide(T, vis, 1);
+    $("itemsHead").textContent = T === "timeline" ? "日付と出来事" : T === "matrix" ? "4つの象限(見出しと説明)" : "要素(見出しと説明)";
+    $("itemsHint").textContent = (T === "matrix" ? "左上・右上・左下・右下の順です。軸のラベルは上で入れます。" : T === "timeline" ? "左から順に並びます。" : T === "pyramid" ? "上の段から順に入れます(1が頂点)。" : "説明はなくても作れます。") +
+      "文字数の目安: " + lb[0].replace(/\(.*\)/, "") + g[0] + "字・" + lb[1].replace(/\(.*\)/, "") + g[1] + "字くらいまで" + (T === "pyramid" ? "(いちばん上の段の見出しは12字)" : "") + "。超えても作れますが、文字が小さくなります。";
+    for (var i = 0; i < vis; i++) {
+      var it = D.items[i] || { h: "", d: "" }, row = cell("div", "item"), no = cell("span", "no", T === "matrix" ? QN[i] : String(i + 1));
+      row.dataset.i = i;
+      var l1 = cell("label", "c-h"), l2 = cell("label", "c-d"), i1 = document.createElement("input"), i2 = document.createElement("input");
+      l1.appendChild(cell("span", "mini", lb[0])); l2.appendChild(cell("span", "mini", lb[1]));
+      i1.type = i2.type = "text"; i1.maxLength = LH; i2.maxLength = LD; i1.autocomplete = i2.autocomplete = "off";
+      i1.value = it.h; i2.value = it.d; i1.placeholder = lb[2]; i2.placeholder = lb[3];
+      i1.dataset.i = i2.dataset.i = i; i1.dataset.f = "h"; i2.dataset.f = "d";
+      i1.setAttribute("aria-label", (T === "matrix" ? QN[i] : (i + 1) + "つ目") + "の" + lb[0]);
+      i2.setAttribute("aria-label", (T === "matrix" ? QN[i] : (i + 1) + "つ目") + "の" + lb[1]);
+      l1.appendChild(i1); l2.appendChild(i2);
+      row.appendChild(no); row.appendChild(l1); row.appendChild(l2);
+      var acts = cell("div", "acts");
+      if (T !== "matrix") {
+        [["up", "↑", "上へ"], ["down", "↓", "下へ"], ["del", "×", "消す"]].forEach(function (b) {
+          var bt = cell("button", "btn small" + (b[0] === "del" ? " del" : ""), b[1]); bt.type = "button"; bt.dataset.act = b[0]; bt.dataset.i = i;
+          bt.setAttribute("aria-label", (i + 1) + "つ目を" + b[2]);
+          if ((b[0] === "up" && i === 0) || (b[0] === "down" && i === vis - 1) || (b[0] === "del" && vis <= lim.min)) bt.disabled = true;
+          acts.appendChild(bt);
+        });
+      }
+      row.appendChild(acts);
+      var ov = cell("span", "ovmsg"); ov.setAttribute("role", "status"); row.appendChild(ov);
+      box.appendChild(row);
+    }
+    $("addBtn").classList.toggle("hidden", T === "matrix");
+    $("addBtn").disabled = vis >= lim.max;
+    $("addBtn").textContent = "1つ足す(" + vis + "/" + lim.max + ")";
+    var extra = D.items.length - lim.max;
+    setSt2("itemSt", "", extra > 0 ? "ほかの図用に、あと" + extra + "つ入っています(この図では使いません)。" : "");
+  }
+  function renderTable(box) {
+    var t = D.tbl, k = t.cols;
+    $("itemsHead").textContent = "表の中身";
+    $("itemsHint").textContent = "いちばん上が見出しの行、左の列が項目の名前です。文字数の目安: 見出し10字・欄は12字くらいまで。超えても作れますが、文字が小さくなります。";
+    $("tCols").value = String(k);
+    function rowEl(vals, ri) {
+      var r = cell("div", "trow" + (ri < 0 ? " head" : "")); r.style.setProperty("--c", k + 1);
+      for (var ci = 0; ci <= k; ci++) {
+        var lb = cell("label"), inp = document.createElement("input");
+        lb.appendChild(cell("span", "mini", ri < 0 ? (ci === 0 ? "左上(なくても可)" : "見出し" + ci) : (ci === 0 ? "項目" + (ri + 1) : "見出し" + ci + "の欄")));
+        inp.type = "text"; inp.maxLength = LC; inp.autocomplete = "off"; inp.value = vals[ci] || "";
+        inp.dataset.r = ri; inp.dataset.c = ci;
+        inp.placeholder = ri < 0 ? (ci === 0 ? "例: 項目" : "例: プラン" + "ABCD"[ci - 1]) : (ci === 0 ? "例: 月額" : "例: ○");
+        inp.setAttribute("aria-label", ri < 0 ? (ci === 0 ? "表の左上" : ci + "列目の見出し") : (ri + 1) + "行目の" + (ci === 0 ? "項目名" : ci + "列目"));
+        lb.appendChild(inp); r.appendChild(lb);
+      }
+      var acts = cell("div", "acts");
+      if (ri >= 0) [["tup", "↑", "上へ"], ["tdown", "↓", "下へ"], ["tdel", "×", "消す"]].forEach(function (b) {
+        var bt = cell("button", "btn small" + (b[0] === "tdel" ? " del" : ""), b[1]); bt.type = "button"; bt.dataset.act = b[0]; bt.dataset.i = ri;
+        bt.setAttribute("aria-label", (ri + 1) + "行目を" + b[2]);
+        if ((b[0] === "tup" && ri === 0) || (b[0] === "tdown" && ri === t.rows.length - 1) || (b[0] === "tdel" && t.rows.length <= 2)) bt.disabled = true;
+        acts.appendChild(bt);
+      });
+      r.appendChild(acts);
+      return r;
+    }
+    box.appendChild(rowEl(t.head, -1));
+    t.rows.forEach(function (r, i) { box.appendChild(rowEl(r, i)); });
+    $("addBtn").classList.remove("hidden");
+    $("addBtn").disabled = t.rows.length >= 8;
+    $("addBtn").textContent = "1行足す(" + t.rows.length + "/8)";
+    setSt2("itemSt", "");
+  }
+  function syncControls() {
+    setRadio("ztype", D.type); setRadio("fdir", D.dir); setRadio("fshape", D.shape); setRadio("zcolor", D.color); setRadio("ratio", D.ratio);
+    $("inTitle").value = D.title; $("inFont").value = D.font;
+    $("axTop").value = D.ax[0]; $("axBottom").value = D.ax[1]; $("axLeft").value = D.ax[2]; $("axRight").value = D.ax[3];
+    var chevOk = D.dir === "h"; document.querySelector('input[name="fshape"][value="chevron"]').disabled = !chevOk;
+    $("chevHint").classList.toggle("hidden", chevOk);
+    syncCustom();
+  }
+  var syncCustom = function () {};
+  
+
+  // 例
+  var SAMPLES = {
+    flow: { title: "ご依頼から納品までの流れ", items: [["お問い合わせ", "フォームかメールで"], ["打ち合わせ", "内容と予算を確認"], ["お見積もり", "3営業日以内に送付"], ["制作", "途中で1回ご確認"], ["納品", "データでお渡し"]] },
+    cycle: { title: "PDCAサイクル", items: [["Plan", "目標と手順を決める"], ["Do", "決めた手順で実行"], ["Check", "結果を数字で確認"], ["Action", "やり方を見直す"]] },
+    pyramid: { title: "マズローの欲求5段階説", items: [["自己実現", "なりたい自分になる"], ["承認", "認められたい"], ["所属と愛", "仲間がほしい"], ["安全", "安心して暮らしたい"], ["生理的", "食べる・眠る"]] },
+    matrix: { title: "仕事の優先順位", ax: ["重要度 高", "重要度 低", "緊急度 低", "緊急度 高"], items: [["計画してやる", "勉強・仕組みづくり"], ["すぐやる", "締め切り間近の仕事"], ["やめる", "なんとなくの作業"], ["任せる", "急ぎの雑務"]] },
+    table: { title: "料金プランの比較", tbl: { cols: 3, head: ["項目", "ライト", "スタンダード", "プロ"], rows: [["月額", "500円", "1,200円", "3,000円"], ["残せる数", "10件", "100件", "無制限"], ["チームで使う", "×", "△", "○"], ["サポート", "メール", "メール", "電話・メール"]] } },
+    timeline: { title: "新サービス立ち上げの予定", items: [["2026年4月", "企画スタート"], ["6月", "試作品を作る"], ["8月", "テスト版を公開"], ["10月", "正式リリース"], ["12月", "利用者1万人"]] }
+  };
+  function applySample(d) {
+    var s = SAMPLES[d.type];
+    d.title = s.title;
+    if (s.items) d.items = s.items.map(function (x) { return { h: x[0], d: x[1] }; });
+    if (s.ax) d.ax = s.ax.slice();
+    if (s.tbl) d.tbl = { cols: s.tbl.cols, head: s.tbl.head.concat([""]), rows: s.tbl.rows.map(function (r) { return r.concat([""]); }) };
+    return d;
+  }
+  function isEmpty(d) {
+    if (d.title) return false;
+    if (d.type === "table") return !d.tbl.head.some(Boolean) && !d.tbl.rows.some(function (r) { return r.some(Boolean); });
+    if (d.type === "matrix" && d.ax.some(Boolean)) return false;
+    return !d.items.slice(0, TYPES[d.type].max).some(function (it) { return it.h || it.d; });
+  }
+
+  // ===== 見本 =====
+  var timer = null;
+  function current() { return build(D, D.ratio); }
+  function refresh() {
+    clearTimeout(timer); timer = null;
+    var cv = $("cv"), empty = isEmpty(D), L = empty ? build(applySample(snapshot()), D.ratio) : current();
+    var hpx = Math.round(1280 * L.H / L.W); if (cv.height !== hpx) cv.height = hpx;
+    draw(L, cv, { mark: !empty, ghost: empty });
+    var bc = $("barCv"), bctx = bc.getContext("2d"), bh = Math.round(bc.width * L.H / L.W); if (bc.height !== bh) bc.height = bh;
+    bctx.drawImage(cv, 0, 0, bc.width, bc.height);
+    $("sampleBtn").classList.toggle("primary", empty);
+    if (empty) setSt2("fitSt", "まだ文字が入っていないので、例をうすく出しています。「例を入れて試す」を押すと、この例が入ります。");
+    else setSt2("fitSt", "", L.miss ? L.missList.join("・") + "の文字が長く、10ptにしても図形からはみ出します(見本の赤い点線のところ)。短くすると収まります。" : "");
+    markMiss(empty ? [] : L.missIdx);
+    softMarks();
+    save();
+  }
+  function later() { clearTimeout(timer); timer = setTimeout(refresh, 150); }
+  function flush() { if (timer) refresh(); }
+
+  $("types").addEventListener("change", function () { D.type = radio("ztype"); renderItems(); syncControls(); refresh(); setSt2("typeSt", ""); });
+  $("inTitle").addEventListener("input", function () { D.title = clean($("inTitle").value, 60); later(); });
+  document.querySelectorAll('input[name="fdir"]').forEach(function (r) { r.addEventListener("change", function () { D.dir = radio("fdir"); if (D.dir === "v") { D.shape = "round"; } syncControls(); renderItems(); refresh(); }); });
+  document.querySelectorAll('input[name="fshape"]').forEach(function (r) { r.addEventListener("change", function () { D.shape = radio("fshape"); refresh(); }); });
+  document.querySelectorAll('input[name="ratio"]').forEach(function (r) { r.addEventListener("change", function () { D.ratio = radio("ratio"); refresh(); }); });
+  colorBox.addEventListener("change", function () { D.color = radio("zcolor"); refresh(); });
+  $("inFont").addEventListener("change", function () { D.font = $("inFont").value; refresh(); });
+  [["axTop", 0], ["axBottom", 1], ["axLeft", 2], ["axRight", 3]].forEach(function (a) { $(a[0]).addEventListener("input", function () { D.ax[a[1]] = clean($(a[0]).value, 20); later(); }); });
+  $("tCols").addEventListener("change", function () { D.tbl.cols = Math.max(2, Math.min(4, parseInt($("tCols").value, 10) || 3)); renderItems(); refresh(); });
+  $("items").addEventListener("input", function (e) {
+    var t = e.target; if (t.tagName !== "INPUT") return;
+    if (D.type === "table") { var r = +t.dataset.r, c = +t.dataset.c, v = clean(t.value, LC); if (r < 0) D.tbl.head[c] = v; else D.tbl.rows[r][c] = v; }
+    else { var i = +t.dataset.i; padItems(i + 1); D.items[i][t.dataset.f] = clean(t.value, t.dataset.f === "h" ? LH : LD); }
+    later();
+  });
+  $("items").addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button"); if (!b) return;
+    var i = +b.dataset.i, a = b.dataset.act, tb = a.charAt(0) === "t", j = -1;
+    if (!tb) padItems(visCount());
+    var arr = tb ? D.tbl.rows : D.items;
+    if (a === "up" || a === "tup") { if (i > 0) { arr.splice(i - 1, 0, arr.splice(i, 1)[0]); j = i - 1; } }
+    else if (a === "down" || a === "tdown") { if (i < arr.length - 1) { arr.splice(i + 1, 0, arr.splice(i, 1)[0]); j = i + 1; } }
+    else if (a === "del" || a === "tdel") { arr.splice(i, 1); j = Math.min(i, arr.length - 1); }
+    renderItems(); refresh();
+    var nb = $("items").querySelector('button[data-act="' + a + '"][data-i="' + j + '"]');
+    if (nb && !nb.disabled) nb.focus(); else { var inp = $("items").querySelector('input[data-i="' + j + '"], input[data-r="' + j + '"]'); if (inp) inp.focus(); }
+  });
+  $("addBtn").addEventListener("click", function () {
+    if (D.type === "table") { if (D.tbl.rows.length >= 8) return; D.tbl.rows.push(["", "", "", "", ""]); renderItems(); refresh(); var ins = $("items").querySelectorAll('input[data-c="0"]'); ins[ins.length - 1].focus(); return; }
+    var vis = visCount(); if (vis >= TYPES[D.type].max) return;
+    padItems(vis); D.items.splice(vis, 0, { h: "", d: "" }); renderItems(); refresh();
+    var hs = $("items").querySelectorAll('input[data-f="h"]'); if (hs.length) hs[hs.length - 1].focus();
+  });
+
+  // まとめて入力(行の頭のタブ=空の欄は残す。空かどうかを見るときだけ空白を除く)
+  function splitLine(l) { return l.split(/\t|\||｜/).map(function (s) { return s.trim(); }); }
+  function bulkText() {
+    if (D.type === "table") { var k = D.tbl.cols; return [D.tbl.head.slice(0, k + 1)].concat(D.tbl.rows.map(function (r) { return r.slice(0, k + 1); })).map(function (r) { return r.join("|").replace(/\|+$/, ""); }).join("\n"); }
+    return D.items.slice(0, TYPES[D.type].max).filter(function (it) { return it.h || it.d; }).map(function (it) { return it.h + (it.d ? "|" + it.d : ""); }).join("\n");
+  }
+  function bulkHint() {
+    $("bulkHint").textContent = D.type === "table" ? "1行目は見出しの行(「項目|プランA|プランB」)、2行目からは「月額|500円|800円」のように「|」で区切ります。Excelの表をそのまま貼っても読めます(左上が空のときも、そのまま並びます)。" : "1行に1つずつ、「" + ITEM_LABELS[D.type][0] + "|" + ITEM_LABELS[D.type][1].replace(/\(.*\)/, "") + "」のように「|」で区切って入れます。Excelの2列をそのまま貼っても読めます。";
+  }
+  $("bulkBox").addEventListener("toggle", function () { if ($("bulkBox").open) { bulkHint(); $("inBulk").value = bulkText(); } });
+  $("bulkBtn").addEventListener("click", function () {
+    var lines = String($("inBulk").value).replace(/\r\n?/g, "\n").split("\n").filter(function (l) { return l.trim(); });
+    if (!lines.length) { setSt("itemSt", "まとめて入力の欄が空です。", true); return; }
+    var cut = 0;
+    if (D.type === "table") {
+      var head = splitLine(lines[0]), k = Math.max(2, Math.min(4, head.length - 1)), rows = lines.slice(1);
+      if (rows.length > 8) { cut = rows.length - 8; rows = rows.slice(0, 8); }
+      D.tbl = { cols: k, head: [0, 1, 2, 3, 4].map(function (i) { return clean(head[i], LC); }), rows: rows.map(function (l) { var c = splitLine(l); return [0, 1, 2, 3, 4].map(function (i) { return clean(c[i], LC); }); }) };
+      while (D.tbl.rows.length < 2) D.tbl.rows.push(["", "", "", "", ""]);
+      renderItems(); refresh();
+      setSt2("itemSt", "表を入れ替えました(比べる列" + k + "×" + D.tbl.rows.length + "行)。", (cut ? "8行までなので、" + cut + "行は入れていません。" : "") + (head.length - 1 > 4 ? "比べる列は4つまでなので、5列目からは入れていません。" : ""));
+      return;
+    }
+    var max = TYPES[D.type].max;
+    if (lines.length > max) { cut = lines.length - max; lines = lines.slice(0, max); }
+    D.items = lines.map(function (l) { var c = splitLine(l); return { h: clean(c[0], LH), d: clean(c.slice(1).filter(Boolean).join(" "), LD) }; });
+    renderItems(); refresh();
+    setSt2("itemSt", lines.length + "つ入れ替えました。", cut ? TYPES[D.type].n + "は" + max + "つまでなので、" + cut + "行は入れていません。" : "");
+  });
+
+  $("sampleBtn").addEventListener("click", function () {
+    if (!isEmpty(D) && !window.confirm("今の入力を、例に入れ替えますか?")) return;
+    applySample(D);
+    syncControls(); renderItems(); refresh();
+    setSt2("typeSt", "例(" + TYPES[D.type].n + ")を入れました。文字を書きかえて使えます。");
+  });
+
+  // ===== ファイルに保存 =====
+  function download(blob, name) {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  function safeName(s) {
+    var t = Array.from(String(s).replace(/[\/\\:*?"<>|]/g, "")).filter(okCh).join("").replace(/[. ]+$/, "").slice(0, 50) || "図解";
+    return /^(con|prn|aux|nul|com\d|lpt\d)$/i.test(t) ? "_" + t : t;
+  }
+  function baseName(d) { return safeName("図解_" + (d.title || TYPES[d.type].n)); }
+  function itemCount(d) { return d.type === "table" ? d.tbl.rows.filter(function (r) { return r.some(Boolean); }).length : d.items.slice(0, TYPES[d.type].max).filter(function (it) { return it.h || it.d; }).length; }
+  var EMPTYMSG = "まだ文字が入っていません。文字を入れるか、「例を入れて試す」を押してから保存します。";
+  function okToSave(list) { return !list.length || window.confirm(list.join("、") + "の文字が長く、図形からはみ出します。このまま保存しますか?"); }
+  $("pptxBtn").addEventListener("click", function () {
+    flush();
+    if (isEmpty(D)) { setSt("outSt", EMPTYMSG, true); return; }
+    var L = current();
+    if (!okToSave(L.miss ? [L.missList.join("・")] : [])) { setSt2("outSt", "保存をやめました。赤い点線のところを短くしてから、もう一度押します。"); return; }
+    try { download(makePptx([L], D.title, L.font.pp), baseName(D) + ".pptx"); }
+    catch (e) { setSt("outSt", "ファイルを作れませんでした。ページを読み込み直して、もう一度お試しください。", true); return; }
+    track("zukai_save", { type: D.type, items: itemCount(D), how: "pptx", slides: 1 });
+    setSt2("outSt", ".pptxで保存しました。PowerPointで開くと、図形と文字をそのまま直せます。" + (CREDIT ? "右下の「図解メーカーで作成」は、選んでDeleteキーで消せます。" : ""));
+  });
+  function toBlob(c) { return new Promise(function (res) { c.toBlob(function (b) { res(b); }, "image/png"); }); }
+  function bigCanvas() { var L = current(), c = document.createElement("canvas"); c.width = 1920; c.height = Math.round(1920 * L.H / L.W); draw(L, c); return c; }
+  var busyFlag = false;
+  $("pngBtn").addEventListener("click", function () {
+    if (busyFlag) return;
+    flush();
+    if (isEmpty(D)) { setSt("outSt", EMPTYMSG, true); return; }
+    busyFlag = true;
+    var name = baseName(D) + ".png";
+    toBlob(bigCanvas()).then(function (b) {
+      if (!b) throw new Error("blob");
+      track("zukai_save", { type: D.type, items: itemCount(D), how: "png", slides: 1 });
+      var phone = window.matchMedia && matchMedia("(pointer:coarse)").matches, file = null;
+      try { file = new File([b], name, { type: "image/png" }); } catch (e) {}
+      if (phone && file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        setSt("outSt", "共有メニューから、保存先(「画像を保存」など)を選ぶと保存できます。");
+        return navigator.share({ files: [file] }).then(function () { setSt("outSt", "画像の保存(共有)が終わりました。"); }, function (err) {
+          if (err && err.name === "AbortError") { setSt("outSt", "共有をやめました。もう一度押すと保存できます。"); return; }
+          download(b, name); setSt("outSt", "画像で保存しました。");
+        });
+      }
+      download(b, name); setSt("outSt", "画像で保存しました。");
+    }).catch(function () { setSt("outSt", "画像を作れませんでした。ページを読み込み直して、もう一度お試しください。", true); }).then(function () { busyFlag = false; });
+  });
+  $("bigBtn").addEventListener("click", function () {
+    flush();
+    var c = bigCanvas(), w = window.open("", "_blank");
+    if (!w) { setSt("outSt", "新しいタブを開けませんでした(ポップアップがブロックされました)。「画像(PNG)で保存」をお使いください。", true); return; }
+    toBlob(c).then(function (b) {
+      if (!b) { w.close(); return; }
+      var u = URL.createObjectURL(b); w.location.href = u;
+      setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+    }).catch(function () { w.close(); });
+  });
+
+  // ===== このブラウザに残す =====
+  // 買い切り版で入れかわる: 残した図とまとめのリストの数・このブラウザからの削除・残したままにする・今の分を書き込む・全部消す
+  var listCount = function () { return null; }, dropStoredLists = function () {}, keepStoredLists = function () {}, persistNow = function () {}, clearSaved = function () { return ""; };
+  $("chkKeep").addEventListener("change", function () {
+    if ($("chkKeep").checked) {
+      try { localStorage.removeItem(STORE + ":off"); } catch (e) {}
+      save(); persistNow();
+      setSt2("dataSt", "このブラウザに自動で残します。"); return;
+    }
+    try { localStorage.removeItem(STORE); localStorage.setItem(STORE + ":off", "1"); } catch (e) {}
+    var msg = "自動で残していた今の図を、このブラウザから消しました。", n = listCount();
+    if (n && (n.deck || n.saved)) {
+      if (window.confirm("このブラウザに残した、まとめのリスト(" + n.deck + "枚)と名前をつけた図(" + n.saved + "件)も消しますか?(元に戻せません。残すときは「キャンセル」)")) {
+        dropStoredLists();
+        msg += "まとめのリスト(" + n.deck + "枚)と名前をつけた図(" + n.saved + "件)も、このブラウザから消しました(このページを閉じるまでは使えます)。";
+      } else {
+        keepStoredLists();
+        msg += "まとめのリスト(" + n.deck + "枚)と名前をつけた図(" + n.saved + "件)は、このブラウザに残したままです。";
+      }
+    }
+    setSt2("dataSt", msg + "これからは今の図を自動では残しません(ページを閉じると入力も消えます)。");
+  });
+  $("clearBtn").addEventListener("click", function () {
+    if (!window.confirm("タイトル・要素・表の中身を全部消して、最初の状態に戻しますか?(このブラウザに自動で残した今の図も消えます。元に戻せません)")) return;
+    var keep = { type: D.type, color: D.color, custom: D.custom, ratio: D.ratio, font: D.font };
+    D = defaults(); D.type = keep.type; D.color = keep.color; D.custom = keep.custom; D.ratio = keep.ratio; D.font = keep.font;
+    try { localStorage.removeItem(STORE); } catch (e) {}
+    var m = clearSaved();
+    syncControls(); renderItems(); refresh();
+    setSt2("dataSt", "全部消しました。" + m);
+  });
+
+  
+
+  function faq(id, q, a) { var li = $(id), st = document.createElement("strong"); st.textContent = q; li.textContent = ""; li.appendChild(st); li.appendChild(document.createTextNode(" " + a)); }
+  if (EDITION === "full") {
+    $("pro-section").classList.add("hidden");
+    $("keepHint").textContent = "このブラウザに残しても、ブラウザの閲覧データを消したときや、別のブラウザで開いたとき、このファイルを別の場所へ動かしたときは、前の入力が出てこないことがあります。決まったら、.pptxか画像で保存しておくと安心です。共用のパソコンでは、チェックを外します。";
+    faq("faqCredit", "「図解メーカーで作成」の文字は入る?", "買い切り版では入りません。");
+    faq("faqCount", "何枚まとめられる?", "「何枚かまとめて1つのファイルに」で20枚まで1つの.pptxにまとめられます。作った図は名前をつけて、このブラウザに30件まで残せます。");
+  } else {
+    faq("faqCredit", "右下の小さな「図解メーカーで作成」は?", "無料版では、スライドの右下に小さく入る文字(テキストボックス)です。隠したり画像にしたりはしていないので、PowerPointでその文字を選んでDeleteキーを押せば消せます。");
+    faq("faqCount", "何枚まで作れる?", "無料版は1枚ずつ.pptxで保存します。何枚でも作れますが、1つのファイルにまとめるのは買い切り版の機能です(20枚まで)。");
+    $("privacyNote").textContent = "入力した内容はどこにも送信されません(すべてこのブラウザの中で処理し、「このブラウザに自動で残す」にチェックがあるときだけ、このブラウザに残します)。このページでは利用状況の把握のためにアクセス解析(Google Analytics)を使っています(送るのは図の種類・要素の数・保存のしかただけで、入れた文字はふくみません)。";
+    var ga = document.createElement("a"); ga.href = "https://policies.google.com/technologies/partner-sites?hl=ja"; ga.target = "_blank"; ga.rel = "noopener"; ga.textContent = "Googleによるデータの使用について";
+    $("privacyNote").appendChild(ga);
+  }
+  D = defaults();
+  var loaded = load();
+  syncControls(); renderItems(); refresh();
+  
+  if (loaded) setSt2("typeSt", "前回の入力を読み込みました。");
+  // スマホの下の帯: ページの下が帯に隠れないよう、帯の高さぶん下を空ける。見本そのものが見えている間は帯を隠す
+  var bar = $("bar"), mq = window.matchMedia ? matchMedia("(max-width: 860px)") : null;
+  function barPad() { document.body.style.paddingBottom = mq && mq.matches && !bar.classList.contains("away") ? (bar.offsetHeight + 8) + "px" : ""; }
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { bar.classList.toggle("away", es[0].isIntersecting); barPad(); }).observe($("cv"));
+  window.addEventListener("resize", barPad); barPad();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { wcache = {}; refresh(); });
+})();
+</script>
+<!--UPSELL_JS_START-->
+<script>
+(function () {
+  "use strict";
+  var q = new URLSearchParams(location.search);
+  if (q.get("obs") === "1" || document.documentElement.classList.contains("obs")) return;
+  // 小さな案内(トースト)は、買い切り版がパソコン向けなので、マウス操作の広い画面でだけ出す
+  var pc = !!(window.matchMedia && matchMedia("(pointer:fine) and (min-width:720px)").matches);
+  var buy = document.getElementById("buyLink");
+  var pro = document.getElementById("pro-section");
+  if (!buy || !pro) return;
+  var FEATS = ["何枚かの図を1つの.pptxにまとめる(20枚まで・並べ替え)", "好きな色(カラーコード)を使える", "作った図に名前をつけてこのブラウザに30件まで残せる・「図解メーカーで作成」の文字なし"], CALM = false;
+  var path = location.pathname.replace(/index\.html$/, "");
+  var KEY_CLOSED = "upsell_closed_until:" + path, KEY_SHOWN = "upsell_shown:" + path;
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function sess(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+  function gtagEv(name, p) { if (!window.dataLayer) return; (function () { window.dataLayer.push(arguments); })("event", name, p || {}); }
+
+  var shown = false;
+  function blocked() {
+    if (shown || sess(KEY_SHOWN) === "1") return true;
+    var until = Number(store(KEY_CLOSED) || 0);
+    return until && Date.now() < until;
+  }
+  function feats() {
+    if (FEATS.length) return FEATS;
+    var out = [];
+    var lis = pro.querySelectorAll(".feat-list li");
+    for (var i = 0; i < lis.length && out.length < 3; i++) {
+      var all = lis[i].textContent.replace(/\s+/g, " ").trim();
+      if (/スマホ|HTMLファイル|パソコンで使う/.test(all)) continue;
+      var st = lis[i].querySelectorAll("strong");
+      var t = st.length === 1 ? st[0].textContent : all.split(/[::。]/)[0];
+      t = t.replace(/[((][^()()]*[))]/g, "").replace(/\s+/g, " ").trim();
+      if (t.length > 40) t = t.slice(0, 39) + "…";
+      if (t) out.push(t);
+    }
+    return out;
+  }
+  // 「〜してください」「できません」など、失敗の表示が出ていたら案内しない
+  function failed() {
+    var els = document.querySelectorAll('[role="status"], [role="alert"], [aria-live]');
+    for (var i = 0; i < els.length; i++) {
+      if (pro.contains(els[i]) || !els[i].offsetParent) continue;
+      if (/ください|できません|できませんでした|失敗|ありません|エラー/.test(els[i].textContent)) return true;
+    }
+    return false;
+  }
+  function proVisible() {
+    var r = pro.getBoundingClientRect();
+    return r.top < innerHeight && r.bottom > 0;
+  }
+  function show(trigger) {
+    if (!pc || blocked() || (trigger === "action" && failed()) || proVisible()) return;
+    var list = feats();
+    if (!list.length) return;
+    shown = true;
+    sess(KEY_SHOWN, "1");
+    var box = document.createElement("aside");
+    box.className = "upsell-toast" + (CALM ? " upsell-calm" : "");
+    box.setAttribute("aria-label", "買い切り版のご案内");
+    box.setAttribute("aria-live", "polite");
+    document.body.appendChild(box);
+    var p = document.createElement("p");
+    p.textContent = trigger === "limit" && CALM ? "件数が多いときは、パソコン用の買い切り版(¥100・税込)で続けられます:"
+      : trigger === "limit"
+      ? "この先は買い切り版の機能です。パソコン用の買い切り版(¥100・税込)なら:"
+      : CALM ? "件数が多いときや、香典返しの準備をまとめたいときのために、パソコン用の買い切り版(¥100・税込)もあります:" : "うまくできましたか? パソコン用の買い切り版(¥100・税込)なら、さらに:";
+    var ul = document.createElement("ul");
+    list.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    var a = document.createElement("a");
+    a.className = "upsell-go";
+    a.id = "upsellToastLink";
+    a.href = buy.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "BOOTHで見る(新しいタブ)";
+    var bg = getComputedStyle(buy).backgroundColor;
+    if (bg && !/rgba?\(0, 0, 0, 0\)|transparent/.test(bg)) a.style.background = bg;
+    var x = document.createElement("button");
+    x.type = "button";
+    x.className = "upsell-x";
+    x.setAttribute("aria-label", "この案内を閉じる");
+    x.textContent = "×";
+    function close(remember) {
+      if (box.parentNode) box.parentNode.removeChild(box);
+      document.removeEventListener("keydown", onKey);
+      if (remember) store(KEY_CLOSED, String(Date.now() + 7 * 864e5));
+    }
+    // Escはページ側の操作(選択解除など)にも使われるので、案内の中にフォーカスがある時だけ閉じる
+    function onKey(e) { if (e.key === "Escape" && box.contains(document.activeElement)) close(true); }
+    x.addEventListener("click", function () { close(true); });
+    a.addEventListener("click", function () { setTimeout(function () { close(false); }, 0); });
+    document.addEventListener("keydown", onKey);
+    setTimeout(function () {
+      var note = document.createElement("small");
+      note.className = "upsell-note";
+      note.textContent = "スマホではファイルを開けない機種があります";
+      box.appendChild(x); box.appendChild(p); box.appendChild(ul); box.appendChild(a); box.appendChild(note);
+    }, 50);
+    gtagEv("upsell_show", { trigger: trigger });
+  }
+
+  // 保存・コピー・印刷・書き出しを押した直後(結果を受け取れたタイミング)
+  var OK = /保存|コピー|印刷|書き出|ダウンロード|共有|PDF/;
+  var NG = /読み込|リセット|消|削除|このブラウザに保存|確認|イメージを見る|戻/;
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("button, a[download], input[type=button], input[type=submit]") : null;
+    if (!el || el.closest("#pro-section, .upsell-toast, #anshin")) return;
+    var label = (el.textContent || el.value || "").replace(/\s+/g, " ");
+    if (!OK.test(label) || NG.test(label)) return;
+    setTimeout(function () { show("action"); }, 1500);
+  }, true);
+
+  // 無料版の上限まわり
+  // (1) ページが出す「買い切り版」の一文に、購入欄へのリンクを足す(スマホでも)。🔒のタブは薄く表示されているので入れない
+  // (2) 案内(パソコンのみ)は、はっきりした合図のときだけ出す: 🔒のクリック・買い切り版にふれたalert・
+  //     初めて出た「〜まで/のみ/以降/入っていません」の上限の一文(計算のたびに出る誘導文や、同じ文の描き直しでは出さない)
+  var SKIP = "#pro-section, .upsell-toast, .upsell-top, #anshin, a, button, label, select, option, h1, h2, h3, .badge, header, footer, nav, textarea, pre, code, [contenteditable], svg";
+  var LIMIT = /まで|のみ|以降|入っていません/;
+  var seenText = {}, ready = false;
+  function goPro(e) {
+    if (e) e.preventDefault();
+    pro.setAttribute("tabindex", "-1");
+    pro.scrollIntoView({ behavior: "smooth", block: "start" });
+    pro.focus({ preventScroll: true });
+  }
+  function linkify(root, deep) {
+    var limitHit = false;
+    var els = root.matches("p, div, span, li") ? [root] : [];
+    if (deep) els = els.concat([].slice.call(root.querySelectorAll("p, div, span, li")));
+    els.forEach(function (el) {
+      if (el.closest(SKIP) || el.closest('[role="radio"], [role="option"], [role="tab"], [role="button"], [tabindex]:not([tabindex="-1"])') || el.querySelector("a, button, p, div, li, input, label")) return;
+      // 選択肢の「○○(買い切り版)」ではなく、文として買い切り版にふれている要素だけ
+      var own = "";
+      for (var n = el.firstChild; n; n = n.nodeType === 1 && n.className === "upsell-inline" ? null : n.nextSibling) if (n.nodeType === 3) own += n.nodeValue;
+      own = own.trim();
+      if (own.indexOf("買い切り版") < 0 || /[((]買い切り版[))]$/.test(own) || /^🔒/.test(own)) return;
+      var key = own.replace(/\d+/g, "#");
+      if (ready && !seenText[key] && LIMIT.test(own) && !el.closest(".teaser, #teaser, [id$=teaser], #tz")) limitHit = true;
+      seenText[key] = 1;
+      if (el.querySelector(".upsell-inline")) return;
+      var a = document.createElement("a");
+      a.className = "upsell-inline";
+      a.href = "#pro-section";
+      a.setAttribute("aria-label", "くわしく:買い切り版の説明へ移動");
+      a.textContent = "くわしく";
+      var ar = document.createElement("span");
+      ar.setAttribute("aria-hidden", "true");
+      ar.textContent = " ↓";
+      a.appendChild(ar);
+      a.addEventListener("click", goPro);
+      el.appendChild(document.createTextNode(" "));
+      el.appendChild(a);
+    });
+    return limitHit;
+  }
+  linkify(document.body, true);
+  setTimeout(function () { ready = true; }, 1500);
+  var topLink = document.querySelector("#upsellTop a");
+  if (topLink) topLink.addEventListener("click", goPro);
+  new MutationObserver(function (ms) {
+    // 変わったところだけを調べる(足された要素はその中も、文字の変更は親要素だけ)
+    var hit = false, done = new Set();
+    function check(t, deep) {
+      if (!t || t.nodeType !== 1 || done.has(t) || t.closest(".upsell-toast")) return;
+      done.add(t);
+      if (linkify(t, deep)) hit = true;
+    }
+    ms.forEach(function (m) {
+      if (m.type === "characterData") { check(m.target.parentNode, false); return; }
+      check(m.target, false);
+      for (var i = 0; i < m.addedNodes.length; i++) if (m.addedNodes[i].nodeType === 1) check(m.addedNodes[i], true);
+    });
+    if (hit) setTimeout(function () { show("limit"); }, 800);
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("button, div, span, li") : null;
+    var first = el && el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.nodeValue : "";
+    if (!/^\s*🔒/.test(first) || e.target.closest("#pro-section")) return;
+    if (pc) setTimeout(function () { show("limit"); }, 300); else goPro();
+  }, true);
+  var origAlert = window.alert;
+  window.alert = function (msg) {
+    var r = origAlert.apply(window, arguments);
+    if (/買い切り版/.test(String(msg))) setTimeout(function () { show("limit"); }, 300);
+    return r;
+  };
+})();
+</script>
+<!--UPSELL_JS_END-->
+</body>
+</html>
